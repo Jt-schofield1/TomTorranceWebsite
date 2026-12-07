@@ -16,8 +16,8 @@ module.exports = {
         darkGray: '#333333',
       },
       fontFamily: {
-        montserrat: ['Montserrat', 'sans-serif'],
-        roboto: ['Roboto', 'sans-serif'],
+        montserrat: ['var(--font-montserrat)', 'Montserrat', 'Arial', 'sans-serif'],
+        roboto: ['var(--font-roboto)', 'Roboto', 'Arial', 'sans-serif'],
       },
       container: {
         center: true,

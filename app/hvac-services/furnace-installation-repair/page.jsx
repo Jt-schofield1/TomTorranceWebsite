@@ -1,46 +1,42 @@
 import { hvacServicesContent } from '@/lib/content'
 import { Wind, CheckCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
-import { generateBreadcrumbSchema, generateServiceSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import QuickAnswer from '@/components/QuickAnswer'
+import FAQSection from '@/components/FAQSection'
+import { business, EXPERIENCE } from '@/lib/site'
+import { buildMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/schema'
+import { faqs } from '@/lib/faqs'
 
-export const metadata = {
-  title: 'Furnace Installation & Repair Erie PA | Heating Service',
-  description: 'Professional furnace installation & repair in Erie County PA. High-efficiency heating systems. Emergency service available. Call (814) 825-7066 for fast furnace repair!',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/hvac-services/furnace-installation-repair',
-  },
-  openGraph: {
-    title: 'Furnace Installation & Repair | Tom Torrance Erie PA',
-    description: 'Professional furnace installation & repair in Erie County PA. High-efficiency heating systems & maintenance.',
-    url: 'https://tomtorranceheatingcooling.com/hvac-services/furnace-installation-repair',
-    type: 'website',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/furnace-replacement-image.jpg', width: 1200, height: 630, alt: 'Furnace Installation & Repair Erie PA' }],
-  },
-}
+const PATH = '/hvac-services/furnace-installation-repair'
+const TITLE = "Furnace Repair & Installation in Erie, PA | Tom Torrance"
+const DESCRIPTION = `Furnace repair, replacement and tune-ups in Erie County, PA, with upfront pricing and free estimates. Family and veteran owned. Call ${business.phone.display}.`
+const FAQS = faqs.furnace
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'HVAC Services', url: '/hvac-services' },
-  { name: 'Furnace Installation & Repair' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const serviceSchema = generateServiceSchema({
-  name: 'Furnace Installation & Repair',
-  description: 'Professional furnace installation, repair, and maintenance services in Erie County PA. High-efficiency heating systems for your home.',
-  url: '/hvac-services/furnace-installation-repair',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  service: { name: "Furnace Installation & Repair", serviceType: "Furnace installation, repair and maintenance", description: "Furnace installation, repair and maintenance for homes and businesses in Erie County, PA.", offers: ["Furnace installation", "Furnace repair", "Furnace maintenance (Furnace Clean & Check)", "High-efficiency furnace upgrades"] },
+  faqs: FAQS,
 })
+
 
 export default function FurnaceInstallationRepairPage() {
   const service = hvacServicesContent.services.find(s => s.slug === 'furnace-installation-repair')
 
   return (
-    <main className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
+    <div className="min-h-screen">
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <div className="bg-white/10 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
               <Wind className="h-10 w-10 text-white" />
             </div>
@@ -52,11 +48,11 @@ export default function FurnaceInstallationRepairPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="tel:814-825-7066"
+                href={business.phone.href}
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
-                Call (814) 825-7066
+                Call {business.phone.display}
               </a>
               <Link 
                 href="/contact-us"
@@ -69,6 +65,12 @@ export default function FurnaceInstallationRepairPage() {
         </div>
       </section>
 
+      <QuickAnswer>
+        <p>
+          {business.name} repairs, replaces and maintains furnaces across Erie County, PA. Call for repair if the furnace will not start, the house will not warm up, the pilot light is discolored or it makes strange noises; consider replacing a furnace older than 20 to 25 years or one that needs a repair costing half the price of a new unit. The Furnace Clean &amp; Check runs {business.season.furnace}.
+        </p>
+      </QuickAnswer>
+
       {/* Service Features */}
       <section className="py-16 lg:py-20">
         <div className="container mx-auto px-4">
@@ -78,7 +80,7 @@ export default function FurnaceInstallationRepairPage() {
                 Expert Furnace Services
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Keep your home warm and comfortable during Pennsylvania's cold winters with our 
+                Keep your home warm and comfortable during Pennsylvania&apos;s cold winters with our 
                 professional furnace services. We install high-efficiency heating systems and 
                 provide reliable repair services when you need them most.
               </p>
@@ -117,7 +119,7 @@ export default function FurnaceInstallationRepairPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">
-              Don't Get Caught in the Cold
+              Don&apos;t Get Caught in the Cold
             </h2>
             <p className="text-lg text-gray-600">
               Pennsylvania winters can be harsh. Make sure your furnace is ready with our 
@@ -128,7 +130,7 @@ export default function FurnaceInstallationRepairPage() {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white p-6 rounded-lg shadow-lg text-center">
               <div className="bg-tomRed/10 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                <span className="text-2xl font-bold text-tomRed">40+</span>
+                <span className="text-2xl font-bold text-tomRed">{EXPERIENCE.split(' ')[0]}</span>
               </div>
               <h3 className="text-lg font-semibold mb-2">Years Experience</h3>
               <p className="text-gray-600">Trusted expertise when you need it most</p>
@@ -155,20 +157,22 @@ export default function FurnaceInstallationRepairPage() {
       <section className="bg-tomRed py-12">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">
-            Furnace Not Working? We're Here to Help!
+            Furnace Not Working? We&apos;re Here to Help!
           </h2>
           <p className="text-xl text-red-100 mb-6">
-            Don't wait when your furnace breaks down. Call for professional service.
+            Don&apos;t wait when your furnace breaks down. Call for professional service.
           </p>
           <a 
-            href="tel:814-825-7066"
+            href={business.phone.href}
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center"
           >
             <Phone className="mr-2 h-5 w-5" />
-            Call Us: (814) 825-7066
+            Call Us: {business.phone.display}
           </a>
         </div>
       </section>
+
+      <FAQSection faqs={FAQS} className="bg-lightGray" />
 
       {/* Related Services */}
       <section className="py-16 bg-gray-50">
@@ -200,6 +204,6 @@ export default function FurnaceInstallationRepairPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 } 

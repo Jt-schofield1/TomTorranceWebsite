@@ -54,9 +54,9 @@ export default function TestimonialCarousel({ testimonials, autoPlay = true, aut
 
         {/* Quote */}
         <blockquote className="text-lg md:text-xl text-darkGray mb-6 leading-relaxed">
-          <span className="text-4xl text-accentRed leading-none">"</span>
+          <span className="text-4xl text-accentRed leading-none">&quot;</span>
           {currentTestimonial.text}
-          <span className="text-4xl text-accentRed leading-none">"</span>
+          <span className="text-4xl text-accentRed leading-none">&quot;</span>
         </blockquote>
 
         {/* Title */}

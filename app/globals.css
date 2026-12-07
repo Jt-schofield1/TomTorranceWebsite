@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+/* Fonts are self-hosted by next/font in app/layout.jsx (no render-blocking request to Google). */
 
 @layer base {
   html {
@@ -11,14 +10,14 @@
   }
   
   body {
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--font-roboto), 'Roboto', Arial, sans-serif;
     font-weight: 400;
     line-height: 1.6;
     color: theme('colors.darkGray');
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-montserrat), 'Montserrat', Arial, sans-serif;
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1rem;
@@ -56,7 +55,7 @@
   }
   
   .btn-secondary {
-    @apply bg-transparent border-2 border-accentRed text-accentRed hover:bg-accentRed hover:text-white font-montserrat font-semibold py-3 px-6 rounded-md transition-all duration-300 inline-block text-center;
+    @apply bg-transparent border-2 border-tomRed text-tomRed hover:bg-tomRed hover:text-white font-montserrat font-semibold py-3 px-6 rounded-md transition-all duration-300 inline-block text-center;
     letter-spacing: 0.5px;
   }
   

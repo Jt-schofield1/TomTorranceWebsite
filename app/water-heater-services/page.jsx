@@ -1,32 +1,28 @@
 import { waterHeaterServicesContent, siteConfig } from '@/lib/content'
 import { Droplets, Wrench, Zap, Settings } from 'lucide-react'
 import Link from 'next/link'
-import { generateBreadcrumbSchema, generateServiceSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import QuickAnswer from '@/components/QuickAnswer'
+import FAQSection from '@/components/FAQSection'
+import { business } from '@/lib/site'
+import { buildMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/schema'
+import { faqs } from '@/lib/faqs'
 
-export const metadata = {
-  title: 'Water Heater Services Erie PA | Installation & Repair',
-  description: 'Water heater installation & repair in Erie County PA. Tankless & traditional water heaters. Same-day service available. Call (814) 825-7066 for hot water solutions!',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/water-heater-services',
-  },
-  openGraph: {
-    title: 'Water Heater Services | Tom Torrance Erie PA',
-    description: 'Expert water heater installation, repair & maintenance in Erie County PA. Tankless & traditional options.',
-    url: 'https://tomtorranceheatingcooling.com/water-heater-services',
-    type: 'website',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'Water Heater Services Erie PA' }],
-  },
-}
+const PATH = '/water-heater-services'
+const TITLE = "Water Heater Services in Erie, PA | Tom Torrance"
+const DESCRIPTION = `Tank and tankless water heater installation, repair and maintenance in Erie County, PA. All makes and models, gas and electric. Call ${business.phone.display}.`
+const FAQS = faqs.waterHeaters
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'Water Heater Services' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const serviceSchema = generateServiceSchema({
-  name: 'Water Heater Services',
-  description: 'Expert water heater installation, repair, and maintenance for tankless and traditional systems in Erie County PA.',
-  url: '/water-heater-services',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  type: 'CollectionPage',
+  faqs: FAQS,
 })
 
 const serviceIcons = {
@@ -36,17 +32,18 @@ const serviceIcons = {
   'traditional': Droplets
 }
 
+
 export default function WaterHeaterServicesPage() {
   const { hero, services } = waterHeaterServicesContent
 
   return (
-    <main className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
+    <div className="min-h-screen">
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
               {hero.title}
             </h1>
@@ -58,7 +55,7 @@ export default function WaterHeaterServicesPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href={`tel:${siteConfig.phone}`}
+                href={business.phone.href}
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 Call {siteConfig.phone}
@@ -73,6 +70,12 @@ export default function WaterHeaterServicesPage() {
           </div>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          {business.name} installs, repairs and maintains tank and tankless water heaters, gas and electric, all makes and models, across Erie County, PA. A well-maintained tank water heater lasts about 10 to 15 years and a tankless unit up to 20.
+        </p>
+      </QuickAnswer>
 
       {/* Services Overview */}
       <section className="py-16 lg:py-20">
@@ -121,7 +124,7 @@ export default function WaterHeaterServicesPage() {
                     href={`/water-heater-services/${service.slug}`}
                     className="bg-tomRed hover:bg-accentRed text-white px-6 py-3 rounded-lg font-semibold transition-colors inline-block"
                   >
-                    Learn More
+                    Learn More<span className="sr-only"> about {service.title}</span>
                   </Link>
                 </div>
               )
@@ -140,7 +143,7 @@ export default function WaterHeaterServicesPage() {
             Professional water heater repair services available throughout Erie County, PA
           </p>
           <a 
-            href={`tel:${siteConfig.phone}`}
+            href={business.phone.href}
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-block"
           >
             Call Now: {siteConfig.phone}
@@ -185,7 +188,7 @@ export default function WaterHeaterServicesPage() {
                 </li>
               </ul>
               <Link href="/water-heater-services/tankless" className="mt-6 bg-tomRed text-white px-6 py-3 rounded-lg inline-block hover:bg-accentRed transition-colors">
-                Learn More
+                Learn More<span className="sr-only"> about tankless water heaters</span>
               </Link>
             </div>
 
@@ -213,7 +216,7 @@ export default function WaterHeaterServicesPage() {
                 </li>
               </ul>
               <Link href="/water-heater-services/traditional" className="mt-6 bg-tomRed text-white px-6 py-3 rounded-lg inline-block hover:bg-accentRed transition-colors">
-                Learn More
+                Learn More<span className="sr-only"> about tank water heaters</span>
               </Link>
             </div>
           </div>
@@ -253,6 +256,7 @@ export default function WaterHeaterServicesPage() {
           </div>
         </div>
       </section>
-    </main>
+      <FAQSection faqs={FAQS} className="bg-lightGray" />
+    </div>
   )
 } 

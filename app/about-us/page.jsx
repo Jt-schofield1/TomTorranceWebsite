@@ -1,55 +1,52 @@
 import Link from 'next/link'
 import ContactForm from '../../components/ContactForm'
 import { aboutUsContent, homePageContent, siteConfig } from '../../lib/content'
-import { generateBreadcrumbSchema, generateWebPageSchema } from '../../lib/schema'
+import JsonLd from '../../components/JsonLd'
+import Breadcrumbs from '../../components/Breadcrumbs'
+import QuickAnswer from '../../components/QuickAnswer'
+import FAQSection from '../../components/FAQSection'
+import { business, EXPERIENCE, FOUNDING_YEAR } from '../../lib/site'
+import { buildMetadata } from '../../lib/seo'
+import { pageGraph } from '../../lib/schema'
+import { faqs } from '../../lib/faqs'
 
-export const metadata = {
-  title: 'About Us | Family & Veteran Owned HVAC Company Erie PA',
-  description: 'Meet Tom Torrance Heating & Cooling - Erie County\'s trusted family & veteran owned HVAC company since 1985. 40+ years of honest, reliable service. Licensed PA066651.',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/about-us',
-  },
-  openGraph: {
-    title: 'About Tom Torrance Heating & Cooling | Erie PA',
-    description: 'Family & veteran owned HVAC company serving Erie County since 1985. 40+ years of trusted service.',
-    url: 'https://tomtorranceheatingcooling.com/about-us',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'About Tom Torrance Heating & Cooling - Erie PA' }],
-  },
-}
+const PATH = '/about-us'
+const TITLE = "About Us | Family & Veteran Owned HVAC | Tom Torrance"
+const DESCRIPTION = `Family and veteran owned HVAC and water heater company in Waterford, PA, serving Erie County for ${EXPERIENCE}. Licensed (PA ${business.license}) and insured.`
+const FAQS = faqs.about
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'About Us' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const webPageSchema = generateWebPageSchema({
-  name: 'About Us - Tom Torrance Heating & Cooling',
-  description: 'Meet Tom Torrance Heating & Cooling - Erie County\'s trusted family & veteran owned HVAC company since 1985.',
-  url: '/about-us',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  type: 'AboutPage',
+  faqs: FAQS,
 })
 
 export default function AboutUsPage() {
   return (
     <div className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="section-padding bg-gradient-to-r from-darkNavy to-torranceBlue text-white">
         <div className="container mx-auto px-4 text-center">
+          <Breadcrumbs path={PATH} />
           <h1 className="text-4xl md:text-5xl font-montserrat font-bold mb-6">
-            About Us
+            About Tom Torrance Heating &amp; Cooling
           </h1>
           <p className="text-xl max-w-3xl mx-auto">
             Your search for an honest and reliable HVAC provider ends here
           </p>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          {business.name} is a family and veteran owned heating, cooling and water heater contractor run by {business.owner} from {business.address.city}, PA. It has served Erie County since {FOUNDING_YEAR}, holds Pennsylvania license {business.license}, and is licensed and insured.
+        </p>
+      </QuickAnswer>
 
       {/* Main Content */}
       <section className="section-padding bg-white">
@@ -68,7 +65,7 @@ export default function AboutUsPage() {
                   Get immediate attention by calling:
                 </h3>
                 <a 
-                  href={`tel:${siteConfig.phone}`}
+                  href={business.phone.href}
                   className="text-2xl font-montserrat font-bold text-accentRed hover:text-tomRed transition-colors"
                 >
                   {siteConfig.phone}
@@ -103,7 +100,7 @@ export default function AboutUsPage() {
               What Sets Us Apart
             </h2>
             <p className="text-lg text-darkGray max-w-3xl mx-auto">
-              Our commitment to excellence and customer satisfaction has made us Erie County's most trusted HVAC provider
+              Our commitment to excellence and customer satisfaction has made us Erie County&apos;s most trusted HVAC provider
             </p>
           </div>
           
@@ -133,7 +130,7 @@ export default function AboutUsPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
               <div className="text-center">
                 <div className="text-4xl font-montserrat font-bold text-accentRed mb-2">
-                  40+
+                  {EXPERIENCE.split(' ')[0]}
                 </div>
                 <p className="text-lg text-darkGray">Years of Experience</p>
               </div>
@@ -175,7 +172,7 @@ export default function AboutUsPage() {
             Proudly Serving Erie County
           </h2>
           <p className="text-lg text-darkGray mb-8 max-w-3xl mx-auto">
-            We're honored to serve communities throughout Erie County and surrounding areas with professional HVAC services.
+            We&apos;re honored to serve communities throughout Erie County and surrounding areas with professional HVAC services.
           </p>
           
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-8 max-w-4xl mx-auto">
@@ -192,6 +189,8 @@ export default function AboutUsPage() {
         </div>
       </section>
 
+      <FAQSection faqs={FAQS} className="bg-white" />
+
       {/* Final CTA */}
       <section className="section-padding bg-accentRed text-white">
         <div className="container mx-auto px-4 text-center">
@@ -202,7 +201,7 @@ export default function AboutUsPage() {
             Give us a call at {siteConfig.phone} for immediate attention or fill out our contact form below
           </p>
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href={`tel:${siteConfig.phone}`} className="btn-primary bg-white text-accentRed hover:bg-lightGray">
+            <a href={business.phone.href} className="btn-primary bg-white text-accentRed hover:bg-lightGray">
               Call Now
             </a>
             <Link href="/contact-us" className="btn-secondary border-white text-white hover:bg-white hover:text-accentRed">

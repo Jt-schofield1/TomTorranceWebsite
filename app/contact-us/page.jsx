@@ -2,26 +2,29 @@ import Link from 'next/link'
 import ContactForm from '../../components/ContactForm'
 import { testimonials, siteConfig, businessHours } from '../../lib/content'
 import { Phone, MapPin, Clock } from 'lucide-react'
-import { generateBreadcrumbSchema } from '../../lib/schema'
+import JsonLd from '../../components/JsonLd'
+import Breadcrumbs from '../../components/Breadcrumbs'
+import QuickAnswer from '../../components/QuickAnswer'
+import FAQSection from '../../components/FAQSection'
+import { business, fullAddress } from '../../lib/site'
+import { buildMetadata } from '../../lib/seo'
+import { pageGraph } from '../../lib/schema'
+import { faqs } from '../../lib/faqs'
 
-export const metadata = {
-  title: 'Contact Us | Schedule HVAC Service Erie PA | (814) 825-7066',
-  description: 'Contact Tom Torrance Heating & Cooling for fast HVAC service in Erie County. Free estimates! Call (814) 825-7066 or schedule online. 707 Moore Rd, Waterford PA.',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/contact-us',
-  },
-  openGraph: {
-    title: 'Contact Tom Torrance Heating & Cooling | Erie PA',
-    description: 'Schedule HVAC service in Erie County. Free estimates! Call (814) 825-7066.',
-    url: 'https://tomtorranceheatingcooling.com/contact-us',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'Contact Tom Torrance Heating & Cooling' }],
-  },
-}
+const PATH = '/contact-us'
+const TITLE = "Contact Tom Torrance Heating & Cooling | Waterford, PA"
+const DESCRIPTION = `Call ${business.phone.display} or send a request for HVAC or water heater service in Erie County, PA. 707 Moore Rd, Waterford. Open Monday to Saturday, 7 AM to 8:30 PM.`
+const FAQS = faqs.contact
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'Contact Us' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
+
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  type: 'ContactPage',
+  faqs: FAQS,
+})
 
 export default function ContactUsPage() {
   // Featured testimonials for contact page
@@ -29,13 +32,11 @@ export default function ContactUsPage() {
 
   return (
     <div className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="section-padding bg-gradient-to-r from-darkNavy to-torranceBlue text-white">
         <div className="container mx-auto px-4 text-center">
+          <Breadcrumbs path={PATH} />
           <h1 className="text-4xl md:text-5xl font-montserrat font-bold mb-6">
             Contact Us
           </h1>
@@ -44,6 +45,12 @@ export default function ContactUsPage() {
           </p>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          Call {business.name} at <a href={business.phone.href} className="text-accentRed font-semibold hover:underline">{business.phone.display}</a>, {business.hours.label}, or send the form below. The office is at {fullAddress}. {business.hours.afterHoursNote}
+        </p>
+      </QuickAnswer>
 
       {/* Contact Information & Form Section */}
       <section className="section-padding bg-white">
@@ -73,12 +80,12 @@ export default function ContactUsPage() {
                     Call Us Today
                   </h3>
                   <a 
-                    href={`tel:${siteConfig.phone}`}
+                    href={business.phone.href}
                     className="text-2xl font-montserrat font-bold text-accentRed hover:text-tomRed transition-colors"
                   >
                     {siteConfig.phone}
                   </a>
-                  <p className="text-darkGray mt-1">We're here to help with your HVAC needs</p>
+                  <p className="text-darkGray mt-1">We&apos;re here to help with your HVAC needs</p>
                 </div>
               </div>
 
@@ -189,7 +196,7 @@ export default function ContactUsPage() {
                 
                 {/* Quote */}
                 <blockquote className="text-darkGray mb-4 leading-relaxed">
-                  "{testimonial.text.length > 150 ? testimonial.text.slice(0, 150) + '...' : testimonial.text}"
+                  &quot;{testimonial.text.length > 150 ? testimonial.text.slice(0, 150) + '...' : testimonial.text}&quot;
                 </blockquote>
                 
                 {/* Author */}
@@ -208,6 +215,8 @@ export default function ContactUsPage() {
         </div>
       </section>
 
+      <FAQSection faqs={FAQS} className="bg-white" />
+
       {/* Call to Action Banner */}
       <section className="section-padding bg-accentRed text-white">
         <div className="container mx-auto px-4 text-center">
@@ -215,10 +224,10 @@ export default function ContactUsPage() {
             Ready to Get Started?
           </h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Contact us today for reliable HVAC and water heater services. We're here to help with all your comfort needs.
+            Contact us today for reliable HVAC and water heater services. We&apos;re here to help with all your comfort needs.
           </p>
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href={`tel:${siteConfig.phone}`} className="btn-primary bg-white text-accentRed hover:bg-lightGray text-lg px-8 py-4">
+            <a href={business.phone.href} className="btn-primary bg-white text-accentRed hover:bg-lightGray text-lg px-8 py-4">
               Call Us: {siteConfig.phone}
             </a>
           </div>

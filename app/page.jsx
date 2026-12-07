@@ -1,66 +1,23 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import Script from 'next/script'
 import ContactForm from '../components/ContactForm'
 import { ServiceCardsGrid } from '../components/ServiceCard'
 import { TestimonialsSection } from '../components/TestimonialCarousel'
 import { GallerySection } from '../components/GalleryGrid'
-import { homePageContent, testimonials, siteConfig } from '../lib/content'
+import JsonLd from '../components/JsonLd'
+import FAQSection from '../components/FAQSection'
+import QuickAnswer from '../components/QuickAnswer'
+import { homePageContent, testimonials } from '../lib/content'
+import { business, EXPERIENCE, serviceAreas } from '../lib/site'
+import { buildMetadata } from '../lib/seo'
+import { pageGraph } from '../lib/schema'
+import { faqs } from '../lib/faqs'
 
-export const metadata = {
-  title: 'HVAC Erie PA | #1 Heating & Cooling Company | (814) 825-7066',
-  description: 'Looking for HVAC in Erie PA? Tom Torrance is Erie\'s #1 rated heating & cooling company with 40+ years experience. Furnace repair, AC installation, water heaters. Call (814) 825-7066!',
-  keywords: ['HVAC Erie PA', 'HVAC Erie', 'heating and cooling Erie PA', 'furnace repair Erie', 'AC repair Erie PA', 'heating company Erie'],
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com',
-  },
-  openGraph: {
-    title: 'HVAC Erie PA | Tom Torrance Heating & Cooling',
-    description: '#1 HVAC company in Erie PA. 40+ years experience. Furnace repair, AC installation, water heaters. Call (814) 825-7066!',
-    url: 'https://tomtorranceheatingcooling.com',
-    images: [{ url: '/home-hero.jpg', width: 1200, height: 630, alt: 'HVAC Erie PA - Tom Torrance Heating & Cooling' }],
-  },
-}
+const PATH = '/'
+const TITLE = 'Tom Torrance Heating & Cooling | HVAC in Erie County, PA'
+const DESCRIPTION = `Furnace, AC, ductwork and water heater installation and repair across Erie County, PA. Family and veteran owned, ${EXPERIENCE}. Call ${business.phone.display}.`
 
-// FAQ Schema for Google Rich Snippets
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What HVAC services do you offer in Erie PA?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Tom Torrance Heating & Cooling provides complete HVAC services in Erie PA including furnace installation and repair, air conditioning installation and repair, ductwork services, air purification systems, and water heater services. We serve all of Erie County including Erie, Waterford, Edinboro, Fairview, and surrounding areas.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'How much does HVAC repair cost in Erie PA?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'HVAC repair costs in Erie PA vary depending on the issue and equipment type. We provide free estimates and upfront pricing before any work begins. Call us at (814) 825-7066 for a free assessment of your heating or cooling system.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you offer emergency HVAC service in Erie?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, we offer emergency HVAC services during our business hours (7 AM - 8:30 PM, Monday through Saturday). After-hour rates apply to all service calls from 5:00 PM - 8:30 PM. If your furnace breaks down in winter or AC fails in summer, call (814) 825-7066 for prompt service throughout Erie County.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'Why choose Tom Torrance for HVAC in Erie PA?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Tom Torrance Heating & Cooling is Erie\'s trusted HVAC company with over 40 years of experience. We\'re family and veteran owned, fully licensed (PA066651), and have a 5-star rating. We offer honest pricing, quality workmanship, and personalized service to every Erie County customer.'
-      }
-    }
-  ]
-}
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
 export default function HomePage() {
   // Define services for the home page
@@ -72,7 +29,7 @@ export default function HomePage() {
     },
     {
       title: 'Furnace Installation',
-      description: 'Expert furnace installation with top-rated, high-efficiency heating systems.',
+      description: 'Expert furnace installation with high-efficiency heating systems.',
       href: '/hvac-services/furnace-installation-repair'
     },
     {
@@ -109,10 +66,7 @@ export default function HomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={pageGraph({ path: PATH, title: TITLE, description: DESCRIPTION, faqs: faqs.home })} />
       
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -135,8 +89,11 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Hero Content */}
             <div className="text-center lg:text-left">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-montserrat font-bold mb-4 sm:mb-6 text-shadow uppercase leading-tight">
+              <p className="text-base sm:text-lg font-montserrat font-semibold uppercase tracking-wide mb-3 text-shadow">
                 {homePageContent.hero.title}
+              </p>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-montserrat font-bold mb-4 sm:mb-6 text-shadow uppercase leading-tight">
+                Heating, Cooling &amp; Water Heaters in Erie County, PA
               </h1>
               <p className="text-lg sm:text-xl md:text-2xl mb-4 sm:mb-6 text-shadow">
                 {homePageContent.hero.subtitle}
@@ -161,21 +118,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* $10 Off Review Promotion Banner */}
+      <QuickAnswer title="Tom Torrance Heating & Cooling at a glance">
+        <p>
+          {business.name} is a family and veteran owned HVAC contractor in {business.address.city}, PA. It installs, repairs and
+          maintains furnaces, central air conditioners, ductwork, REME HALO air purifiers, and tank and tankless water heaters for
+          homes and businesses in {serviceAreas.slice(0, 6).join(', ')} and the rest of Erie County.
+        </p>
+        <p>Estimates are free and pricing is up front. Call {business.phone.display} to book.</p>
+      </QuickAnswer>
+
+      {/* Review request: a plain ask, with no reward attached (Google, Yelp and the FTC rules on reviews) */}
       <section className="bg-gradient-to-r from-tomRed to-accentRed py-3 sm:py-4">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center justify-center text-center space-y-2 md:flex-row md:space-y-0 md:space-x-4">
-            <div className="flex items-center space-x-1 sm:space-x-2">
-              <span className="text-2xl sm:text-3xl">⭐</span>
-              <span className="text-white font-montserrat font-bold text-sm sm:text-lg md:text-xl">
-                Leave us a 5-Star Review & Get $10 OFF
-              </span>
-              <span className="text-2xl sm:text-3xl">⭐</span>
-            </div>
-            <span className="text-white/90 text-xs sm:text-sm md:text-base">
-              your next Clean & Check! <span className="text-white/70 block sm:inline">(Limited to one per household)</span>
+            <span className="text-white font-montserrat font-bold text-sm sm:text-lg md:text-xl">
+              Happy with our work? We&apos;d appreciate an honest review.
             </span>
-            <Link href="/reviews" className="bg-white text-accentRed px-3 sm:px-4 py-1.5 sm:py-2 rounded-md font-semibold hover:bg-lightGray transition-colors text-xs sm:text-sm mt-1 md:mt-0">
+            <Link href="/reviews" className="bg-white text-tomRed px-3 sm:px-4 py-1.5 sm:py-2 rounded-md font-semibold hover:bg-lightGray transition-colors text-xs sm:text-sm mt-1 md:mt-0">
               Leave a Review
             </Link>
           </div>
@@ -204,7 +163,7 @@ export default function HomePage() {
                 className="rounded-lg shadow-lg object-cover w-full h-[500px]"
               />
               <div className="absolute -bottom-4 -right-4 bg-accentRed text-white py-3 px-6 rounded-lg shadow-lg">
-                <span className="font-montserrat font-bold">40+ Years Experience</span>
+                <span className="font-montserrat font-bold">{EXPERIENCE} experience</span>
               </div>
             </div>
             
@@ -281,7 +240,7 @@ export default function HomePage() {
                   Erie County, Pennsylvania
                 </p>
                 <p className="text-base sm:text-lg text-gray-400 mb-5 sm:mb-6 leading-relaxed">
-                  We're proud to be recognized as one of the <span className="text-yellow-400 font-semibold">Top 5 HVAC Contractors</span> in 
+                  We&apos;re proud to be recognized as one of the <span className="text-yellow-400 font-semibold">Top 5 HVAC Contractors</span> in 
                   Erie County based on Google Reviews. This award reflects our commitment to exceptional service and 
                   customer satisfaction.
                 </p>
@@ -295,7 +254,7 @@ export default function HomePage() {
                     <p className="text-xs sm:text-sm text-gray-400">in Erie County</p>
                   </div>
                   <div className="bg-white/10 backdrop-blur-sm rounded-lg px-2 sm:px-4 py-2 sm:py-3 text-center">
-                    <span className="text-xl sm:text-2xl font-bold text-white">40+</span>
+                    <span className="text-xl sm:text-2xl font-bold text-white">{EXPERIENCE.split(' ')[0]}</span>
                     <p className="text-xs sm:text-sm text-gray-400">Years Experience</p>
                   </div>
                 </div>
@@ -335,7 +294,7 @@ export default function HomePage() {
                 AC Clean & Check
               </h3>
               <div className="bg-white/20 rounded-lg py-3 px-4 text-center mb-4">
-                <span className="font-semibold text-lg">📅 Late April – June 20th</span>
+                <span className="font-semibold text-lg">📅 {business.season.acShort}</span>
               </div>
               <p className="text-blue-100 text-center mb-6">
                 Get your air conditioning system ready for summer! Our comprehensive AC tune-up ensures peak performance and efficiency during the hot months.
@@ -356,7 +315,7 @@ export default function HomePage() {
                 Furnace Clean & Check
               </h3>
               <div className="bg-white/20 rounded-lg py-3 px-4 text-center mb-4">
-                <span className="font-semibold text-lg">📅 October 5th – December 15th</span>
+                <span className="font-semibold text-lg">📅 {business.season.furnaceShort}</span>
               </div>
               <p className="text-blue-100 text-center mb-6">
                 Prepare your furnace for winter! Our thorough inspection and cleaning keeps you warm and safe all season long.
@@ -369,14 +328,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* $10 Off Reminder */}
-          <div className="mt-10 text-center">
-            <div className="inline-block bg-accentRed/90 rounded-lg py-4 px-8">
-              <p className="text-lg font-semibold">
-                ⭐ Remember: Leave a 5-Star Review & Get <span className="text-yellow-300 font-bold">$10 OFF</span> your Clean & Check! ⭐
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -493,7 +444,7 @@ export default function HomePage() {
               Never Compromising on Quality
             </h2>
             <p className="text-lg text-darkGray max-w-3xl mx-auto">
-              Here at Tom Torrance Heating & Cooling, we never cut corners or settle for work that is "good enough" because we care a great deal about your safety and comfort.
+              Here at Tom Torrance Heating & Cooling, we never cut corners or settle for work that is &quot;good enough&quot; because we care a great deal about your safety and comfort.
             </p>
           </div>
           
@@ -530,64 +481,11 @@ export default function HomePage() {
       {/* Gallery Section */}
       <GallerySection />
 
-      {/* FAQ Section - Helps with Google Featured Snippets */}
-      <section className="section-padding bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-montserrat font-bold text-center mb-4">
-              Frequently Asked Questions About HVAC in Erie PA
-            </h2>
-            <p className="text-lg text-darkGray text-center mb-12">
-              Common questions from Erie County homeowners about heating and cooling services
-            </p>
-            
-            <div className="space-y-6">
-              <div className="border border-gray-200 rounded-lg p-6">
-                <h3 className="text-xl font-montserrat font-semibold text-darkGray mb-3">
-                  What HVAC services do you offer in Erie PA?
-                </h3>
-                <p className="text-darkGray leading-relaxed">
-                  Tom Torrance Heating & Cooling provides complete HVAC services in Erie PA including furnace installation and repair, 
-                  air conditioning installation and repair, ductwork services, air purification systems, and water heater services. 
-                  We serve all of Erie County including Erie, Waterford, Edinboro, Fairview, and surrounding areas.
-                </p>
-              </div>
-              
-              <div className="border border-gray-200 rounded-lg p-6">
-                <h3 className="text-xl font-montserrat font-semibold text-darkGray mb-3">
-                  How much does HVAC repair cost in Erie PA?
-                </h3>
-                <p className="text-darkGray leading-relaxed">
-                  HVAC repair costs in Erie PA vary depending on the issue and equipment type. We provide free estimates and upfront pricing 
-                  before any work begins. Call us at (814) 825-7066 for a free assessment of your heating or cooling system.
-                </p>
-              </div>
-              
-              <div className="border border-gray-200 rounded-lg p-6">
-                <h3 className="text-xl font-montserrat font-semibold text-darkGray mb-3">
-                  Do you offer emergency HVAC service in Erie?
-                </h3>
-                <p className="text-darkGray leading-relaxed">
-                  Yes, we offer emergency HVAC services during our business hours (7 AM - 8:30 PM, Monday through Saturday).
-                  After-hour rates apply to all service calls from 5:00 PM - 8:30 PM.
-                  If your furnace breaks down in winter or AC fails in summer, call (814) 825-7066 for prompt service throughout Erie County.
-                </p>
-              </div>
-              
-              <div className="border border-gray-200 rounded-lg p-6">
-                <h3 className="text-xl font-montserrat font-semibold text-darkGray mb-3">
-                  Why choose Tom Torrance for HVAC in Erie PA?
-                </h3>
-                <p className="text-darkGray leading-relaxed">
-                  Tom Torrance Heating & Cooling is Erie's trusted HVAC company with over 40 years of experience. We're family and veteran owned, 
-                  fully licensed (PA066651), and have a 5-star rating. We offer honest pricing, quality workmanship, and personalized service 
-                  to every Erie County customer.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FAQSection
+        faqs={faqs.home}
+        title="Frequently Asked Questions About HVAC in Erie, PA"
+        intro="Common questions from Erie County homeowners about heating, cooling and water heaters"
+      />
 
       {/* Final CTA Section */}
       <section className="section-padding bg-accentRed text-white">
@@ -596,11 +494,11 @@ export default function HomePage() {
             Ready to Schedule Service?
           </h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Schedule an HVAC service in Erie by calling {siteConfig.phone} today! We look forward to serving you.
+            Schedule an HVAC service in Erie by calling {business.phone.display} today! We look forward to serving you.
           </p>
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href={`tel:${siteConfig.phone}`} className="btn-primary bg-white text-accentRed hover:bg-lightGray">
-              Call {siteConfig.phone}
+            <a href={business.phone.href} className="btn-primary bg-white text-accentRed hover:bg-lightGray">
+              Call {business.phone.display}
             </a>
             <Link href="/contact-us" className="btn-secondary border-white text-white hover:bg-white hover:text-accentRed">
               Schedule Online

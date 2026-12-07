@@ -57,7 +57,7 @@ export default function ServiceCard({ service, className = "" }) {
           href={href}
           className="btn-secondary inline-block"
         >
-          Learn More
+          Learn More<span className="sr-only"> about {title}</span>
         </Link>
       )}
     </div>

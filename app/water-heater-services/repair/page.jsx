@@ -1,46 +1,42 @@
-import { waterHeaterServicesContent, siteConfig } from '@/lib/content'
+import { waterHeaterServicesContent } from '@/lib/content'
 import { Wrench, CheckCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
-import { generateBreadcrumbSchema, generateServiceSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import QuickAnswer from '@/components/QuickAnswer'
+import FAQSection from '@/components/FAQSection'
+import { business } from '@/lib/site'
+import { buildMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/schema'
+import { faqs } from '@/lib/faqs'
 
-export const metadata = {
-  title: 'Water Heater Repair Erie PA | Fast Same-Day Service',
-  description: 'Fast water heater repair in Erie County PA. No hot water? Same-day service available! Professional diagnostics. Call (814) 825-7066 for emergency repair!',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/water-heater-services/repair',
-  },
-  openGraph: {
-    title: 'Water Heater Repair | Tom Torrance Erie PA',
-    description: 'Fast water heater repair in Erie County PA. Same-day service to restore hot water quickly.',
-    url: 'https://tomtorranceheatingcooling.com/water-heater-services/repair',
-    type: 'website',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'Water Heater Repair Erie PA' }],
-  },
-}
+const PATH = '/water-heater-services/repair'
+const TITLE = "Water Heater Repair in Erie, PA | Tom Torrance"
+const DESCRIPTION = `No hot water, leaks or strange noises? Water heater repair for all makes and models across Erie County, PA, with upfront pricing. Call ${business.phone.display}.`
+const FAQS = faqs.waterHeaterRepair
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'Water Heater Services', url: '/water-heater-services' },
-  { name: 'Repair' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const serviceSchema = generateServiceSchema({
-  name: 'Water Heater Repair',
-  description: 'Fast, reliable water heater repair services in Erie County PA. Same-day service available with professional diagnostics.',
-  url: '/water-heater-services/repair',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  service: { name: "Water Heater Repair", serviceType: "Water heater repair", description: "Tank and tankless water heater diagnosis and repair in Erie County, PA.", offers: ["Diagnostics and troubleshooting", "Leak repair", "Thermostat and heating element replacement", "Gas valve and pilot repair"] },
+  faqs: FAQS,
 })
+
 
 export default function WaterHeaterRepairPage() {
   const service = waterHeaterServicesContent.services.find(s => s.slug === 'repair')
 
   return (
-    <main className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
+    <div className="min-h-screen">
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <div className="bg-white/10 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
               <Wrench className="h-10 w-10 text-white" />
             </div>
@@ -52,11 +48,11 @@ export default function WaterHeaterRepairPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href={`tel:${siteConfig.phone}`}
+                href={business.phone.href}
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
-                Call for Repair: (814) 825-7066
+                Call for Repair: {business.phone.display}
               </a>
               <Link 
                 href="/contact-us"
@@ -69,6 +65,12 @@ export default function WaterHeaterRepairPage() {
         </div>
       </section>
 
+      <QuickAnswer>
+        <p>
+          {business.name} repairs tank and tankless water heaters of all makes and models across Erie County, PA. Call if you have no hot water, temperature swings, rusty water, leaks or banging noises. A leaking tank usually means replacement rather than repair.
+        </p>
+      </QuickAnswer>
+
       {/* Service Features */}
       <section className="py-16 lg:py-20">
         <div className="container mx-auto px-4">
@@ -78,7 +80,7 @@ export default function WaterHeaterRepairPage() {
                 Fast Water Heater Repair Services
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Don't let a broken water heater disrupt your daily routine. Our experienced 
+                Don&apos;t let a broken water heater disrupt your daily routine. Our experienced 
                 technicians provide fast, reliable repair services to get your hot water 
                 flowing again quickly.
               </p>
@@ -195,17 +197,19 @@ export default function WaterHeaterRepairPage() {
             Water Heater Not Working? We Can Help!
           </h2>
           <p className="text-xl text-red-100 mb-6">
-            Don't go without hot water - call for professional repair service
+            Don&apos;t go without hot water - call for professional repair service
           </p>
           <a 
-            href={`tel:${siteConfig.phone}`}
+            href={business.phone.href}
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center"
           >
             <Phone className="mr-2 h-5 w-5" />
-            Call for Repair: (814) 825-7066
+            Call for Repair: {business.phone.display}
           </a>
         </div>
       </section>
+
+      <FAQSection faqs={FAQS} className="bg-lightGray" />
 
       {/* Related Services */}
       <section className="py-16 bg-gray-50">
@@ -237,6 +241,6 @@ export default function WaterHeaterRepairPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 } 

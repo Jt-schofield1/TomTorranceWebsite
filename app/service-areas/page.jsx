@@ -2,43 +2,51 @@ import Link from 'next/link'
 import ContactForm from '../../components/ContactForm'
 import { serviceAreas, siteConfig, businessHours } from '../../lib/content'
 import { MapPin, Phone, Clock } from 'lucide-react'
-import { generateBreadcrumbSchema } from '../../lib/schema'
+import JsonLd from '../../components/JsonLd'
+import Breadcrumbs from '../../components/Breadcrumbs'
+import QuickAnswer from '../../components/QuickAnswer'
+import FAQSection from '../../components/FAQSection'
+import { business, serviceAreas as areaList } from '../../lib/site'
+import { buildMetadata } from '../../lib/seo'
+import { pageGraph } from '../../lib/schema'
+import { faqs } from '../../lib/faqs'
 
-export const metadata = {
-  title: 'HVAC Service Areas Erie PA | Waterford, Edinboro, Fairview',
-  description: 'HVAC services throughout Erie PA and Erie County. Serving Erie, Waterford, Edinboro, Fairview, Girard, Harborcreek, North East, Millcreek. Call (814) 825-7066 for local service!',
-  keywords: ['HVAC Erie PA', 'HVAC Waterford PA', 'HVAC Edinboro PA', 'heating Fairview PA', 'AC repair Harborcreek', 'furnace repair Erie County'],
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/service-areas',
-  },
-  openGraph: {
-    title: 'HVAC Service Areas | Erie PA & Erie County',
-    description: 'Local HVAC services in Erie PA, Waterford, Edinboro, Fairview, Girard, Harborcreek & all Erie County.',
-    url: 'https://tomtorranceheatingcooling.com/service-areas',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'HVAC Service Areas Erie PA' }],
-  },
-}
+const PATH = '/service-areas'
+const TITLE = "HVAC Service Areas in Erie County, PA | Tom Torrance"
+const DESCRIPTION = `HVAC and water heater service across Erie County, PA: Erie, Millcreek, Harborcreek, Fairview, Edinboro, Waterford, North East and more. ${business.phone.display}.`
+const FAQS = faqs.serviceAreas
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'Service Areas' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
+
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  faqs: FAQS,
+})
 
 export default function ServiceAreasPage() {
   return (
     <div className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="section-padding bg-gradient-to-r from-darkNavy to-torranceBlue text-white">
         <div className="container mx-auto px-4 text-center">
+          <Breadcrumbs path={PATH} />
           <h1 className="text-4xl md:text-5xl font-montserrat font-bold mb-6">
-            Service Areas
+            HVAC Service Areas in Erie County, PA
           </h1>
           <p className="text-xl max-w-3xl mx-auto">
             Proudly serving Erie County and surrounding areas with professional HVAC services
           </p>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          {business.name} serves homes and businesses across Erie County, PA, from its base in {business.address.city}: {areaList.join(', ')}. Not sure if you are covered? Call {business.phone.display}.
+        </p>
+      </QuickAnswer>
 
       {/* Main Content */}
       <section className="section-padding bg-white">
@@ -73,7 +81,7 @@ export default function ServiceAreasPage() {
           {/* Service Coverage Information */}
           <div className="bg-lightGray rounded-lg p-8 mb-12">
             <h3 className="text-2xl font-montserrat font-bold text-center mb-6 text-darkGray">
-              Don't See Your Area Listed?
+              Don&apos;t See Your Area Listed?
             </h3>
             <p className="text-lg text-darkGray text-center mb-6">
               We may still be able to serve you! Our service area continues to expand, and we often 
@@ -82,7 +90,7 @@ export default function ServiceAreasPage() {
             </p>
             <div className="text-center">
               <a 
-                href={`tel:${siteConfig.phone}`}
+                href={business.phone.href}
                 className="btn-primary mr-4"
               >
                 Call {siteConfig.phone}
@@ -91,6 +99,38 @@ export default function ServiceAreasPage() {
                 Contact Us Online
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Local climate: why Erie County systems work hard (sourced facts) */}
+      <section aria-labelledby="climate-heading" className="section-padding bg-lightGray">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <h2 id="climate-heading" className="text-3xl md:text-4xl font-montserrat font-bold text-center mb-6">
+              What Erie County&apos;s Climate Means for Your HVAC System
+            </h2>
+            <p className="text-lg text-darkGray leading-relaxed mb-4">
+              Erie averages about 104 inches of snow a year, based on NOAA&apos;s 1991 to 2020 climate normals for Erie
+              International Airport, and the city set its records of 32.6 inches in 24 hours and 166.3 inches in one season
+              in the 2017 to 2018 winter, according to the National Weather Service. Long lake-effect winters mean a furnace
+              in Erie County runs for much of the year, so a breakdown in January is more than an inconvenience.
+            </p>
+            <p className="text-lg text-darkGray leading-relaxed mb-6">
+              That is why {business.name} schedules its Furnace Clean &amp; Check from {business.season.furnace}, before the heating season, and its AC Clean &amp; Check
+              from {business.season.ac}, before the humid summer months.
+            </p>
+            <p className="text-sm text-gray-600">
+              Sources:{' '}
+              <a href="https://currentresults.com/Weather/Pennsylvania/Places/erie-snowfall-totals-snow-accumulation-averages.php" className="underline hover:text-torranceBlue" rel="noopener" target="_blank">
+                Current Results, Erie snowfall averages (NOAA NCEI 1991 to 2020 normals)
+              </a>
+              ;{' '}
+              <a href="https://www.weather.gov/cle/news_ErieSnowfall_Records_Report" className="underline hover:text-torranceBlue" rel="noopener" target="_blank">
+                National Weather Service Cleveland, Erie snowfall records
+              </a>
+              .
+            </p>
           </div>
         </div>
       </section>
@@ -119,7 +159,7 @@ export default function ServiceAreasPage() {
                   Local Climate Knowledge
                 </h3>
                 <p className="text-darkGray">
-                  We understand Erie County's unique weather patterns and how they affect your 
+                  We understand Erie County&apos;s unique weather patterns and how they affect your 
                   HVAC systems, allowing us to provide better recommendations and service.
                 </p>
               </div>
@@ -129,7 +169,7 @@ export default function ServiceAreasPage() {
                   Community Investment
                 </h3>
                 <p className="text-darkGray">
-                  As a local business, we're invested in our community. Your satisfaction directly 
+                  As a local business, we&apos;re invested in our community. Your satisfaction directly 
                   impacts our reputation with your neighbors and friends.
                 </p>
               </div>
@@ -139,7 +179,7 @@ export default function ServiceAreasPage() {
                   Personal Service
                 </h3>
                 <p className="text-darkGray">
-                  You're not just a number to us. We build lasting relationships with our customers 
+                  You&apos;re not just a number to us. We build lasting relationships with our customers 
                   and provide personalized service tailored to your specific needs.
                 </p>
               </div>
@@ -167,7 +207,7 @@ export default function ServiceAreasPage() {
                 <div>
                   <p className="text-darkGray">Call us directly:</p>
                   <a 
-                    href={`tel:${siteConfig.phone}`}
+                    href={business.phone.href}
                     className="text-xl font-montserrat font-bold text-accentRed hover:text-tomRed transition-colors"
                   >
                     {siteConfig.phone}
@@ -208,6 +248,8 @@ export default function ServiceAreasPage() {
         </div>
       </section>
 
+      <FAQSection faqs={FAQS} className="bg-white" />
+
       {/* Call to Action Banner */}
       <section className="section-padding bg-accentRed text-white">
         <div className="container mx-auto px-4 text-center">
@@ -217,7 +259,7 @@ export default function ServiceAreasPage() {
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Contact us today for reliable HVAC services throughout Erie County and surrounding areas.
           </p>
-          <a href={`tel:${siteConfig.phone}`} className="btn-primary bg-white text-accentRed hover:bg-lightGray text-lg px-8 py-4">
+          <a href={business.phone.href} className="btn-primary bg-white text-accentRed hover:bg-lightGray text-lg px-8 py-4">
             Call Us: {siteConfig.phone}
           </a>
         </div>
