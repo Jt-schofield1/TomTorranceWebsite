@@ -124,7 +124,7 @@ export default function HomePage() {
           maintains furnaces, central air conditioners, ductwork, REME HALO air purifiers, and tank and tankless water heaters for
           homes and businesses in {serviceAreas.slice(0, 6).join(', ')} and the rest of Erie County.
         </p>
-        <p>Estimates are free and every job is priced up front. Call {business.phone.display} to book.</p>
+        <p>Estimates are free and pricing is up front. Call {business.phone.display} to book.</p>
       </QuickAnswer>
 
       {/* $10 Off Review Promotion Banner */}
