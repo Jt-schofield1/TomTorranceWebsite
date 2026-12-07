@@ -108,7 +108,7 @@ The previous site at `tomtorranceheatingandcooling.com` is still indexed and sho
 
 These conflict between the site and outside listings. Fix them at the source and in `lib/site.js`:
 
-- **Founding year:** the site says 1985; BBB says the business started in 1991; Superpages says 1989. AI assistants notice contradictions like this.
+- **Founding year: confirmed 1985** (Dec 2026). BBB lists 1991 and Superpages 1989; correct those listings so every source agrees.
 - **Business name:** directories (BBB, Yelp, Manta, MapQuest, Nextdoor) list "Tom Torrance Heating, Cooling and Refrigeration". `lib/site.js` lists those names as alternates so they join up, but the Google Business Profile and directories should ideally match the site.
 - **License wording:** the site has always said "License PA066651". That number format matches a Pennsylvania Home Improvement Contractor registration; if that is what it is, say so in `lib/site.js` and the schema (`credentialCategory: 'registration'`).
 - **Google Business Profile and Facebook URLs:** add them to `business.sameAs` once confirmed.
