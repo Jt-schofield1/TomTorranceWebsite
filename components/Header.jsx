@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Phone, Menu, X, ChevronDown } from 'lucide-react'
+import { business } from '../lib/site'
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -42,11 +43,11 @@ export default function Header() {
               Contact Us
             </Link>
             <a 
-              href="tel:814-825-7066" 
+              href={business.phone.href}
               className="flex items-center space-x-1 hover:text-accentRed transition-colors"
             >
               <Phone className="w-4 h-4" />
-              <span>814-825-7066</span>
+              <span>{business.phone.display}</span>
             </a>
           </div>
         </div>
@@ -60,9 +61,10 @@ export default function Header() {
             <Link href="/" className="flex-shrink-0">
               <Image
                 src="/TTlogo.png"
-                alt="Tom Torrance Heating & Cooling"
+                alt="Tom Torrance Heating & Cooling logo"
                 width={200}
-                height={60}
+                height={112}
+                priority
                 className="h-12 w-auto"
               />
             </Link>
@@ -82,11 +84,13 @@ export default function Header() {
                 <button 
                   className="flex items-center space-x-1 text-darkGray hover:text-accentRed transition-colors font-medium"
                   onClick={() => toggleDropdown('hvac')}
+                  aria-haspopup="true"
+                  aria-expanded={openDropdown === 'hvac'}
                 >
                   <span>HVAC Services</span>
                   <ChevronDown className="w-4 h-4" />
                 </button>
-                <div className="absolute top-full left-0 mt-1 w-64 bg-white shadow-xl rounded-lg border border-lightGray opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="absolute top-full left-0 mt-1 w-64 bg-white shadow-xl rounded-lg border border-lightGray opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <div className="py-2">
                     <Link href="/hvac-services" className="block px-4 py-2 text-darkGray hover:bg-lightGray hover:text-accentRed transition-colors font-medium border-b border-lightGray">
                       All HVAC Services
@@ -113,7 +117,7 @@ export default function Header() {
                   <span>Water Heaters</span>
                   <ChevronDown className="w-4 h-4" />
                 </button>
-                <div className="absolute top-full left-0 mt-1 w-56 bg-white shadow-xl rounded-lg border border-lightGray opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="absolute top-full left-0 mt-1 w-56 bg-white shadow-xl rounded-lg border border-lightGray opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <div className="py-2">
                     <Link href="/water-heater-services" className="block px-4 py-2 text-darkGray hover:bg-lightGray hover:text-accentRed transition-colors font-medium border-b border-lightGray">
                       All Water Heaters
@@ -158,6 +162,7 @@ export default function Header() {
               className="lg:hidden text-darkGray"
               onClick={toggleMobileMenu}
               aria-label="Toggle mobile menu"
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>

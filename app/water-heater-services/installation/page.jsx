@@ -1,46 +1,42 @@
 import { waterHeaterServicesContent, siteConfig } from '@/lib/content'
 import { Settings, CheckCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
-import { generateBreadcrumbSchema, generateServiceSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import QuickAnswer from '@/components/QuickAnswer'
+import FAQSection from '@/components/FAQSection'
+import { business } from '@/lib/site'
+import { buildMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/schema'
+import { faqs } from '@/lib/faqs'
 
-export const metadata = {
-  title: 'Water Heater Installation Erie PA | Tank & Tankless',
-  description: 'Professional water heater installation in Erie County PA. Tank & tankless options. Code-compliant installation with warranty. Call (814) 825-7066 for free estimates!',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/water-heater-services/installation',
-  },
-  openGraph: {
-    title: 'Water Heater Installation | Tom Torrance Erie PA',
-    description: 'Professional water heater installation in Erie County PA. Tank & tankless options with expert sizing.',
-    url: 'https://tomtorranceheatingcooling.com/water-heater-services/installation',
-    type: 'website',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'Water Heater Installation Erie PA' }],
-  },
-}
+const PATH = '/water-heater-services/installation'
+const TITLE = "Water Heater Installation in Erie, PA | Tom Torrance"
+const DESCRIPTION = `Gas and electric, tank and tankless water heaters sized for your home and installed to code in Erie County, PA. Free estimates: ${business.phone.display}.`
+const FAQS = faqs.waterHeaterInstallation
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'Water Heater Services', url: '/water-heater-services' },
-  { name: 'Installation' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const serviceSchema = generateServiceSchema({
-  name: 'Water Heater Installation',
-  description: 'Professional water heater installation for tank and tankless systems in Erie County PA. Code-compliant with warranty coverage.',
-  url: '/water-heater-services/installation',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  service: { name: "Water Heater Installation", serviceType: "Water heater installation", description: "Tank and tankless water heater installation, gas and electric, in Erie County, PA.", offers: ["Tank water heater installation", "Tankless water heater installation", "Water heater replacement", "Sizing consultation"] },
+  faqs: FAQS,
 })
+
 
 export default function WaterHeaterInstallationPage() {
   const service = waterHeaterServicesContent.services.find(s => s.slug === 'installation')
 
   return (
-    <main className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
+    <div className="min-h-screen">
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <div className="bg-white/10 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
               <Settings className="h-10 w-10 text-white" />
             </div>
@@ -52,7 +48,7 @@ export default function WaterHeaterInstallationPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href={`tel:${siteConfig.phone}`}
+                href={business.phone.href}
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
@@ -68,6 +64,12 @@ export default function WaterHeaterInstallationPage() {
           </div>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          {business.name} installs gas and electric tank and tankless water heaters across Erie County, PA, sized to your household and installed to code. Tank models cost less up front; tankless models supply hot water on demand, use less energy and last longer.
+        </p>
+      </QuickAnswer>
 
       {/* Service Features */}
       <section className="py-16 lg:py-20">
@@ -208,7 +210,7 @@ export default function WaterHeaterInstallationPage() {
             Get expert installation with warranty coverage and reliable hot water
           </p>
           <a 
-            href={`tel:${siteConfig.phone}`}
+            href={business.phone.href}
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center"
           >
             <Phone className="mr-2 h-5 w-5" />
@@ -216,6 +218,8 @@ export default function WaterHeaterInstallationPage() {
           </a>
         </div>
       </section>
+
+      <FAQSection faqs={FAQS} className="bg-lightGray" />
 
       {/* Related Services */}
       <section className="py-16 bg-gray-50">
@@ -247,6 +251,6 @@ export default function WaterHeaterInstallationPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 } 

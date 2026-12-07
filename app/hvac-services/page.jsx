@@ -2,33 +2,28 @@ import { hvacServicesContent, siteConfig } from '@/lib/content'
 import ServiceCard from '@/components/ServiceCard'
 import { Thermometer, Wind, Wrench, Shield } from 'lucide-react'
 import Link from 'next/link'
-import { generateBreadcrumbSchema, generateServiceSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import QuickAnswer from '@/components/QuickAnswer'
+import FAQSection from '@/components/FAQSection'
+import { business } from '@/lib/site'
+import { buildMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/schema'
+import { faqs } from '@/lib/faqs'
 
-export const metadata = {
-  title: 'HVAC Services Erie PA | Heating & AC Repair | (814) 825-7066',
-  description: 'Professional HVAC services in Erie PA. Furnace repair, AC installation & repair, ductwork, air purification. 40+ years serving Erie County. Call (814) 825-7066 for free estimates!',
-  keywords: ['HVAC services Erie PA', 'HVAC Erie', 'heating services Erie PA', 'AC services Erie PA', 'HVAC contractor Erie County'],
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/hvac-services',
-  },
-  openGraph: {
-    title: 'HVAC Services Erie PA | Tom Torrance Heating & Cooling',
-    description: 'Professional HVAC services in Erie PA. Furnace repair, AC installation, ductwork. 40+ years experience.',
-    url: 'https://tomtorranceheatingcooling.com/hvac-services',
-    type: 'website',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'HVAC Services Erie PA' }],
-  },
-}
+const PATH = '/hvac-services'
+const TITLE = "HVAC Services in Erie, PA | Tom Torrance Heating & Cooling"
+const DESCRIPTION = `Furnace and AC installation and repair, ductwork and REME HALO air purification across Erie County, PA. Free estimates. Call ${business.phone.display}.`
+const FAQS = faqs.hvac
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'HVAC Services' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const serviceSchema = generateServiceSchema({
-  name: 'HVAC Services',
-  description: 'Professional heating, ventilation, and air conditioning services including furnace repair, AC installation, ductwork, and air purification in Erie County PA.',
-  url: '/hvac-services',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  type: 'CollectionPage',
+  faqs: FAQS,
 })
 
 const serviceIcons = {
@@ -38,23 +33,18 @@ const serviceIcons = {
   'air-purification': Shield
 }
 
+
 export default function HVACServicesPage() {
   const { hero, services } = hvacServicesContent
 
   return (
-    <main className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }}
-      />
+    <div className="min-h-screen">
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <h1 className="text-4xl lg:text-6xl font-bold mb-6">
               {hero.title}
             </h1>
@@ -66,7 +56,7 @@ export default function HVACServicesPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href={`tel:${siteConfig.phone}`}
+                href={business.phone.href}
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 Call {siteConfig.phone}
@@ -81,6 +71,12 @@ export default function HVACServicesPage() {
           </div>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          {business.name} provides heating, ventilation and air conditioning service across Erie County, PA: furnace installation and repair, central air conditioning installation and repair, ductwork installation and repair, and whole-home air purification. Estimates are free and pricing is up front.
+        </p>
+      </QuickAnswer>
 
       {/* Services Overview */}
       <section className="py-16 lg:py-20">
@@ -148,7 +144,7 @@ export default function HVACServicesPage() {
             We provide reliable HVAC services throughout Erie County, PA
           </p>
           <a 
-            href={`tel:${siteConfig.phone}`}
+            href={business.phone.href}
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-block"
           >
             Call Now: {siteConfig.phone}
@@ -189,6 +185,7 @@ export default function HVACServicesPage() {
           </div>
         </div>
       </section>
-    </main>
+      <FAQSection faqs={FAQS} className="bg-lightGray" />
+    </div>
   )
 } 

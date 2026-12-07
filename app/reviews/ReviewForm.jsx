@@ -38,14 +38,14 @@ export default function ReviewForm() {
         </button>
         
         <p className="text-sm text-gray-500">
-          You'll be redirected to our Google Business page where you can leave your review
+          You&apos;ll be redirected to our Google Business page where you can leave your review
         </p>
       </div>
 
       {/* $10 Off Reminder */}
       <div className="mt-6 bg-gradient-to-r from-accentRed to-tomRed rounded-lg p-4 text-white text-center">
         <p className="font-semibold text-lg">
-          ⭐ Don't forget: Get <span className="text-yellow-300 font-bold">$10 OFF</span> your next Clean & Check! ⭐
+          ⭐ Don&apos;t forget: Get <span className="text-yellow-300 font-bold">$10 OFF</span> your next Clean & Check! ⭐
         </p>
         <p className="text-sm text-white/80 mt-1">
           Just mention your 5-star review when you schedule your appointment.

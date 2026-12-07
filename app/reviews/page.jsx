@@ -2,44 +2,44 @@ import Link from 'next/link'
 import { testimonials, siteConfig } from '../../lib/content'
 import { Star, User } from 'lucide-react'
 import ReviewForm from './ReviewForm'
-import { generateBreadcrumbSchema, generateReviewSchema } from '../../lib/schema'
+import JsonLd from '../../components/JsonLd'
+import Breadcrumbs from '../../components/Breadcrumbs'
+import QuickAnswer from '../../components/QuickAnswer'
+import FAQSection from '../../components/FAQSection'
+import { business, EXPERIENCE, FOUNDING_YEAR, fullAddress, serviceAreas as areaList } from '../../lib/site'
+import { buildMetadata } from '../../lib/seo'
+import { pageGraph } from '../../lib/schema'
+import { faqs } from '../../lib/faqs'
 
-export const metadata = {
-  title: 'Customer Reviews | 5-Star Rated HVAC Company Erie PA',
-  description: 'See why Tom Torrance Heating & Cooling is Erie County\'s top-rated HVAC company. Read 5-star customer reviews. Get $10 off for leaving a review!',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/reviews',
-  },
-  openGraph: {
-    title: 'Customer Reviews | Tom Torrance Heating & Cooling',
-    description: '5-star rated HVAC company in Erie PA. Read customer testimonials and see why we\'re Erie County\'s most trusted HVAC provider.',
-    url: 'https://tomtorranceheatingcooling.com/reviews',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'Customer Reviews - Tom Torrance Heating & Cooling' }],
-  },
-}
+const PATH = '/reviews'
+const TITLE = "Customer Reviews | Tom Torrance Heating & Cooling"
+const DESCRIPTION = `Read what Erie County customers say about Tom Torrance Heating & Cooling, and leave a review on Google, Yelp or the BBB.`
+const FAQS = null
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'Reviews' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const reviewSchemas = generateReviewSchema(testimonials.slice(0, 5))
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  faqs: FAQS,
+})
 
 export default function ReviewsPage() {
   return (
     <div className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchemas).replace(/</g, '\\u003c') }} />
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <h1 className="text-4xl lg:text-5xl font-bold mb-6">
-              Customer Reviews
+              Customer Reviews of Tom Torrance Heating &amp; Cooling
             </h1>
             <p className="text-xl leading-relaxed text-blue-50">
               See what our customers say about Tom Torrance Heating & Cooling. 
-              Your satisfaction is our priority, and we're proud to serve Erie County.
+              Your satisfaction is our priority, and we&apos;re proud to serve Erie County.
             </p>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function ReviewsPage() {
               Share Your Experience
             </h2>
             <p className="text-lg text-darkGray text-center mb-12">
-              We'd love to hear about your experience with Tom Torrance Heating & Cooling. 
+              We&apos;d love to hear about your experience with Tom Torrance Heating & Cooling. 
               Your feedback helps us continue to provide excellent service to our community.
             </p>
 
@@ -116,7 +116,7 @@ export default function ReviewsPage() {
 
                   {/* Review Text */}
                   <p className="text-gray-600 mb-4 italic">
-                    "{testimonial.text}"
+                    &quot;{testimonial.text}&quot;
                   </p>
 
                   {/* Author */}
@@ -204,7 +204,7 @@ export default function ReviewsPage() {
             Join our satisfied customers in Erie County. Call us today for reliable HVAC services.
           </p>
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href={`tel:${siteConfig.phone}`} className="btn-primary bg-white text-accentRed hover:bg-lightGray">
+            <a href={business.phone.href} className="btn-primary bg-white text-accentRed hover:bg-lightGray">
               Call {siteConfig.phone}
             </a>
             <Link href="/contact-us" className="btn-secondary border-white text-white hover:bg-white hover:text-accentRed">

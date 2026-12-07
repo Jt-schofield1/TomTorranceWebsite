@@ -1,46 +1,42 @@
 import { waterHeaterServicesContent } from '@/lib/content'
 import { Droplets, CheckCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
-import { generateBreadcrumbSchema, generateServiceSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import QuickAnswer from '@/components/QuickAnswer'
+import FAQSection from '@/components/FAQSection'
+import { business } from '@/lib/site'
+import { buildMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/schema'
+import { faqs } from '@/lib/faqs'
 
-export const metadata = {
-  title: 'Traditional Water Heaters Erie PA | Tank Water Heater Service',
-  description: 'Traditional tank water heater installation & service in Erie County PA. Gas & electric models. Affordable pricing, proven reliability. Call (814) 825-7066!',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/water-heater-services/traditional',
-  },
-  openGraph: {
-    title: 'Traditional Water Heaters | Tom Torrance Erie PA',
-    description: 'Reliable tank water heater installation & service in Erie County PA. Gas & electric models.',
-    url: 'https://tomtorranceheatingcooling.com/water-heater-services/traditional',
-    type: 'website',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'Traditional Water Heaters Erie PA' }],
-  },
-}
+const PATH = '/water-heater-services/traditional'
+const TITLE = "Tank Water Heaters in Erie, PA | Tom Torrance"
+const DESCRIPTION = `Traditional gas and electric tank water heaters, 40 to 80 gallons, installed and serviced across Erie County, PA. Call ${business.phone.display} for a free estimate.`
+const FAQS = faqs.traditional
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'Water Heater Services', url: '/water-heater-services' },
-  { name: 'Traditional Water Heaters' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const serviceSchema = generateServiceSchema({
-  name: 'Traditional Water Heaters',
-  description: 'Traditional tank water heater installation and service in Erie County PA. Gas and electric models with affordable pricing.',
-  url: '/water-heater-services/traditional',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  service: { name: "Traditional Water Heaters", serviceType: "Tank water heater installation and service", description: "Gas and electric tank water heater installation, repair and maintenance in Erie County, PA.", offers: ["Tank water heater installation", "Tank water heater repair", "Anode rod replacement", "Water heater flushing"] },
+  faqs: FAQS,
 })
+
 
 export default function TraditionalWaterHeatersPage() {
   const service = waterHeaterServicesContent.services.find(s => s.slug === 'traditional')
 
   return (
-    <main className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
+    <div className="min-h-screen">
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <div className="bg-white/10 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
               <Droplets className="h-10 w-10 text-white" />
             </div>
@@ -52,7 +48,7 @@ export default function TraditionalWaterHeatersPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="tel:814-825-7066"
+                href={business.phone.href}
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
@@ -68,6 +64,12 @@ export default function TraditionalWaterHeatersPage() {
           </div>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          {business.name} installs and services gas and electric tank water heaters, commonly 40 to 80 gallons, across Erie County, PA. Tank heaters cost less up front and are simple to maintain; a well-maintained tank lasts about 10 to 15 years.
+        </p>
+      </QuickAnswer>
 
       {/* Service Features */}
       <section className="py-16 lg:py-20">
@@ -120,7 +122,7 @@ export default function TraditionalWaterHeatersPage() {
               Choose the Right Size for Your Home
             </h2>
             <p className="text-lg text-gray-600">
-              We help you select the perfect tank size based on your household's hot water usage
+              We help you select the perfect tank size based on your household&apos;s hot water usage
             </p>
           </div>
 
@@ -161,7 +163,7 @@ export default function TraditionalWaterHeatersPage() {
               Gas vs Electric Water Heaters
             </h2>
             <p className="text-lg text-gray-600">
-              Both fuel types have advantages - we'll help you choose the best option for your home
+              Both fuel types have advantages - we&apos;ll help you choose the best option for your home
             </p>
           </div>
 
@@ -233,7 +235,7 @@ export default function TraditionalWaterHeatersPage() {
               Keep Your Water Heater Running Efficiently
             </h2>
             <p className="text-lg text-gray-600">
-              Simple maintenance can extend your water heater's life and improve efficiency
+              Simple maintenance can extend your water heater&apos;s life and improve efficiency
             </p>
           </div>
 
@@ -262,7 +264,7 @@ export default function TraditionalWaterHeatersPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">
-              Signs It's Time for a New Water Heater
+              Signs It&apos;s Time for a New Water Heater
             </h2>
           </div>
 
@@ -302,7 +304,7 @@ export default function TraditionalWaterHeatersPage() {
             Get reliable, affordable hot water with professional installation
           </p>
           <a 
-            href="tel:814-825-7066"
+            href={business.phone.href}
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center"
           >
             <Phone className="mr-2 h-5 w-5" />
@@ -310,6 +312,8 @@ export default function TraditionalWaterHeatersPage() {
           </a>
         </div>
       </section>
+
+      <FAQSection faqs={FAQS} className="bg-lightGray" />
 
       {/* Related Services */}
       <section className="py-16 bg-gray-50">
@@ -341,6 +345,6 @@ export default function TraditionalWaterHeatersPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 } 

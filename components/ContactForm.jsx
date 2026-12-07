@@ -246,8 +246,8 @@ export default function ContactForm({ title = "Contact Us Today", subtitle = "We
           >
             <option value="">Please select...</option>
             <option value="new">Yes, I am a potential new customer</option>
-            <option value="existing">No, I'm a current existing customer</option>
-            <option value="neither">I'm neither</option>
+            <option value="existing">No, I&apos;m a current existing customer</option>
+            <option value="neither">I&apos;m neither</option>
           </select>
         </div>
 

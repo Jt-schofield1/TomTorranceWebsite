@@ -1,46 +1,42 @@
 import { waterHeaterServicesContent, siteConfig } from '@/lib/content'
 import { Zap, CheckCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
-import { generateBreadcrumbSchema, generateServiceSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import QuickAnswer from '@/components/QuickAnswer'
+import FAQSection from '@/components/FAQSection'
+import { business } from '@/lib/site'
+import { buildMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/schema'
+import { faqs } from '@/lib/faqs'
 
-export const metadata = {
-  title: 'Tankless Water Heaters Erie PA | On-Demand Hot Water',
-  description: 'Tankless water heater installation in Erie County PA. Unlimited hot water on demand. Save 30% on energy! Space-saving design. Call (814) 825-7066 for free estimates!',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/water-heater-services/tankless',
-  },
-  openGraph: {
-    title: 'Tankless Water Heaters | Tom Torrance Erie PA',
-    description: 'Energy-efficient tankless water heaters in Erie County PA. Unlimited hot water, 30% energy savings.',
-    url: 'https://tomtorranceheatingcooling.com/water-heater-services/tankless',
-    type: 'website',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'Tankless Water Heaters Erie PA' }],
-  },
-}
+const PATH = '/water-heater-services/tankless'
+const TITLE = "Tankless Water Heaters in Erie, PA | Tom Torrance"
+const DESCRIPTION = `Tankless water heater installation, repair and maintenance in Erie County, PA. Hot water on demand, compact and efficient. Call ${business.phone.display}.`
+const FAQS = faqs.tankless
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'Water Heater Services', url: '/water-heater-services' },
-  { name: 'Tankless Water Heaters' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const serviceSchema = generateServiceSchema({
-  name: 'Tankless Water Heaters',
-  description: 'Energy-efficient tankless water heater installation and service in Erie County PA. Unlimited hot water on demand with 30% energy savings.',
-  url: '/water-heater-services/tankless',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  service: { name: "Tankless Water Heaters", serviceType: "Tankless water heater installation and service", description: "Tankless water heater installation, repair, replacement and maintenance in Erie County, PA.", offers: ["Tankless water heater installation", "Tankless water heater repair", "Tankless water heater replacement", "Tankless water heater maintenance"] },
+  faqs: FAQS,
 })
+
 
 export default function TanklessWaterHeatersPage() {
   const service = waterHeaterServicesContent.services.find(s => s.slug === 'tankless')
 
   return (
-    <main className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
+    <div className="min-h-screen">
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <div className="bg-white/10 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
               <Zap className="h-10 w-10 text-white" />
             </div>
@@ -52,7 +48,7 @@ export default function TanklessWaterHeatersPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="tel:814-825-7066"
+                href={business.phone.href}
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
@@ -68,6 +64,12 @@ export default function TanklessWaterHeatersPage() {
           </div>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          {business.name} installs, repairs and maintains tankless water heaters across Erie County, PA. Tankless units heat water on demand, so they do not run out, take little space, use less energy and can last 20 years or more; they cost more up front than a tank.
+        </p>
+      </QuickAnswer>
 
       {/* Service Features */}
       <section className="py-16 lg:py-20">
@@ -153,7 +155,7 @@ export default function TanklessWaterHeatersPage() {
                   <tr className="bg-gray-50">
                     <td className="px-6 py-4 font-medium">Lifespan</td>
                     <td className="px-6 py-4 text-center text-green-600">✓ 20+ years</td>
-                    <td className="px-6 py-4 text-center text-yellow-600">8-12 years</td>
+                    <td className="px-6 py-4 text-center text-yellow-600">10-15 years</td>
                   </tr>
                   <tr>
                     <td className="px-6 py-4 font-medium">Installation Cost</td>
@@ -226,7 +228,7 @@ export default function TanklessWaterHeatersPage() {
                 <span className="text-2xl font-bold text-tomRed">2</span>
               </div>
               <h3 className="text-lg font-semibold mb-2">System Sizing</h3>
-              <p className="text-gray-600">Calculate proper BTU capacity for your home's needs</p>
+              <p className="text-gray-600">Calculate proper BTU capacity for your home&apos;s needs</p>
             </div>
             <div className="text-center">
               <div className="bg-tomRed/10 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
@@ -256,7 +258,7 @@ export default function TanklessWaterHeatersPage() {
             Upgrade to a tankless water heater and start saving energy and money
           </p>
           <a 
-            href="tel:814-825-7066"
+            href={business.phone.href}
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center"
           >
             <Phone className="mr-2 h-5 w-5" />
@@ -264,6 +266,8 @@ export default function TanklessWaterHeatersPage() {
           </a>
         </div>
       </section>
+
+      <FAQSection faqs={FAQS} className="bg-lightGray" />
 
       {/* Related Services */}
       <section className="py-16 bg-gray-50">
@@ -295,6 +299,6 @@ export default function TanklessWaterHeatersPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 } 

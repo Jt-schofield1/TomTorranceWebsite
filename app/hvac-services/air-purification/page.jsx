@@ -1,46 +1,42 @@
 import { hvacServicesContent } from '@/lib/content'
 import { Shield, CheckCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
-import { generateBreadcrumbSchema, generateServiceSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import QuickAnswer from '@/components/QuickAnswer'
+import FAQSection from '@/components/FAQSection'
+import { business } from '@/lib/site'
+import { buildMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/schema'
+import { faqs } from '@/lib/faqs'
 
-export const metadata = {
-  title: 'Air Purification Systems Erie PA | REME HALO & HEPA Filters',
-  description: 'Air purification systems in Erie County PA. REME HALO, UV lights, HEPA filters for cleaner indoor air. Reduce allergens & improve air quality. Call (814) 825-7066!',
-  alternates: {
-    canonical: 'https://tomtorranceheatingcooling.com/hvac-services/air-purification',
-  },
-  openGraph: {
-    title: 'Air Purification Systems | Tom Torrance Erie PA',
-    description: 'Advanced air purification in Erie County PA. REME HALO, UV lights, HEPA systems for healthier indoor air.',
-    url: 'https://tomtorranceheatingcooling.com/hvac-services/air-purification',
-    type: 'website',
-    images: [{ url: 'https://tomtorranceheatingcooling.com/home-hero.jpg', width: 1200, height: 630, alt: 'Air Purification Systems Erie PA' }],
-  },
-}
+const PATH = '/hvac-services/air-purification'
+const TITLE = "REME HALO & Air Purification in Erie, PA | Tom Torrance"
+const DESCRIPTION = `REME HALO in-duct air purifiers, HEPA, carbon and UV air purification for Erie County homes. Cleaner air through your existing HVAC system. Call ${business.phone.display}.`
+const FAQS = faqs.airPurification
 
-const breadcrumbSchema = generateBreadcrumbSchema([
-  { name: 'Home', url: '/' },
-  { name: 'HVAC Services', url: '/hvac-services' },
-  { name: 'Air Purification' },
-])
+export const metadata = buildMetadata({ path: PATH, title: TITLE, description: DESCRIPTION })
 
-const serviceSchema = generateServiceSchema({
-  name: 'Air Purification Systems',
-  description: 'Advanced air purification solutions including REME HALO, UV light sanitization, and HEPA filtration systems in Erie County PA.',
-  url: '/hvac-services/air-purification',
+const graph = pageGraph({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
+  service: { name: "Air Purification Systems", serviceType: "Indoor air quality and in-duct air purification", description: "Whole-home air purification, including REME HALO in-duct purifier installation, in Erie County, PA.", offers: ["REME HALO in-duct purifier installation", "HEPA filtration", "UV light air purification", "Activated carbon filtration"] },
+  faqs: FAQS,
 })
+
 
 export default function AirPurificationPage() {
   const service = hvacServicesContent.services.find(s => s.slug === 'air-purification')
 
   return (
-    <main className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
+    <div className="min-h-screen">
+      <JsonLd data={graph} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-torranceBlue to-torranceBlue/80 text-white py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <Breadcrumbs path={PATH} />
             <div className="bg-white/10 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
               <Shield className="h-10 w-10 text-white" />
             </div>
@@ -52,7 +48,7 @@ export default function AirPurificationPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="tel:814-825-7066"
+                href={business.phone.href}
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
@@ -68,6 +64,12 @@ export default function AirPurificationPage() {
           </div>
         </div>
       </section>
+
+      <QuickAnswer>
+        <p>
+          {business.name} installs whole-home air purification across Erie County, PA, including REME HALO in-duct purifiers that treat the air as your heating and cooling system circulates it. Options include HEPA filtration, activated carbon filters, UV light and ionizers.
+        </p>
+      </QuickAnswer>
 
       {/* Service Features */}
       <section className="py-16 lg:py-20">
@@ -121,7 +123,7 @@ export default function AirPurificationPage() {
             </h2>
             <p className="text-lg text-gray-600">
               Our air purification systems target these common indoor air quality issues 
-              to protect your family's health.
+              to protect your family&apos;s health.
             </p>
           </div>
 
@@ -204,13 +206,13 @@ export default function AirPurificationPage() {
       <section className="bg-tomRed py-12">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">
-            Improve Your Family's Health with Cleaner Air
+            Improve Your Family&apos;s Health with Cleaner Air
           </h2>
           <p className="text-xl text-red-100 mb-6">
             Breathe easier with professional air purification systems installed by our experts
           </p>
           <a 
-            href="tel:814-825-7066"
+            href={business.phone.href}
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center"
           >
             <Phone className="mr-2 h-5 w-5" />
@@ -218,6 +220,8 @@ export default function AirPurificationPage() {
           </a>
         </div>
       </section>
+
+      <FAQSection faqs={FAQS} className="bg-lightGray" />
 
       {/* Related Services */}
       <section className="py-16 bg-gray-50">
@@ -249,6 +253,6 @@ export default function AirPurificationPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 } 
