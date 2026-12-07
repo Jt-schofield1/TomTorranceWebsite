@@ -124,7 +124,7 @@ export default function WaterHeaterServicesPage() {
                     href={`/water-heater-services/${service.slug}`}
                     className="bg-tomRed hover:bg-accentRed text-white px-6 py-3 rounded-lg font-semibold transition-colors inline-block"
                   >
-                    Learn More
+                    Learn More<span className="sr-only"> about {service.title}</span>
                   </Link>
                 </div>
               )
@@ -188,7 +188,7 @@ export default function WaterHeaterServicesPage() {
                 </li>
               </ul>
               <Link href="/water-heater-services/tankless" className="mt-6 bg-tomRed text-white px-6 py-3 rounded-lg inline-block hover:bg-accentRed transition-colors">
-                Learn More
+                Learn More<span className="sr-only"> about tankless water heaters</span>
               </Link>
             </div>
 
@@ -216,7 +216,7 @@ export default function WaterHeaterServicesPage() {
                 </li>
               </ul>
               <Link href="/water-heater-services/traditional" className="mt-6 bg-tomRed text-white px-6 py-3 rounded-lg inline-block hover:bg-accentRed transition-colors">
-                Learn More
+                Learn More<span className="sr-only"> about tank water heaters</span>
               </Link>
             </div>
           </div>

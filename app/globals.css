@@ -55,7 +55,7 @@
   }
   
   .btn-secondary {
-    @apply bg-transparent border-2 border-accentRed text-accentRed hover:bg-accentRed hover:text-white font-montserrat font-semibold py-3 px-6 rounded-md transition-all duration-300 inline-block text-center;
+    @apply bg-transparent border-2 border-tomRed text-tomRed hover:bg-tomRed hover:text-white font-montserrat font-semibold py-3 px-6 rounded-md transition-all duration-300 inline-block text-center;
     letter-spacing: 0.5px;
   }
   

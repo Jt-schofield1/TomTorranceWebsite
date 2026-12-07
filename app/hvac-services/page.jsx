@@ -124,7 +124,7 @@ export default function HVACServicesPage() {
                     href={`/hvac-services/${service.slug}`}
                     className="bg-tomRed hover:bg-accentRed text-white px-6 py-3 rounded-lg font-semibold transition-colors inline-block"
                   >
-                    Learn More
+                    Learn More<span className="sr-only"> about {service.title}</span>
                   </Link>
                 </div>
               )
