@@ -4,12 +4,9 @@ import { Star, User } from 'lucide-react'
 import ReviewForm from './ReviewForm'
 import JsonLd from '../../components/JsonLd'
 import Breadcrumbs from '../../components/Breadcrumbs'
-import QuickAnswer from '../../components/QuickAnswer'
-import FAQSection from '../../components/FAQSection'
-import { business, EXPERIENCE, FOUNDING_YEAR, fullAddress, serviceAreas as areaList } from '../../lib/site'
+import { business } from '../../lib/site'
 import { buildMetadata } from '../../lib/seo'
 import { pageGraph } from '../../lib/schema'
-import { faqs } from '../../lib/faqs'
 
 const PATH = '/reviews'
 const TITLE = "Customer Reviews | Tom Torrance Heating & Cooling"

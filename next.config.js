@@ -59,8 +59,12 @@ const nextConfig = {
       .map(([from, to]) => ({ source: `${from}{/}?`, destination: to, permanent: true }))
     return [
       ...onLegacyHost,
-      // Any other old-domain URL goes to the new home page.
-      { source: '/:path*', has: [{ type: 'host', value: LEGACY_HOST }], destination: `${NEW_SITE}/`, permanent: true },
+      // Any other old-domain URL goes to the same path here: pages that exist
+      // on both sites (e.g. /reviews) keep their rankings, and anything else
+      // gets a real 404 instead of a soft-404 redirect to the home page.
+      // Note: Next.js strips a trailing slash first, so a slashed old URL takes
+      // two hops (old/x/ -> old/x -> new page). Google follows that fine.
+      { source: '/:path*', has: [{ type: 'host', value: LEGACY_HOST }], destination: `${NEW_SITE}/:path*`, permanent: true },
       ...onNewHost,
     ]
   },

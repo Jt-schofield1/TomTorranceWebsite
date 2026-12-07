@@ -5,7 +5,7 @@ import JsonLd from '../../components/JsonLd'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import QuickAnswer from '../../components/QuickAnswer'
 import FAQSection from '../../components/FAQSection'
-import { business, EXPERIENCE, FOUNDING_YEAR, fullAddress, serviceAreas as areaList } from '../../lib/site'
+import { business, EXPERIENCE, FOUNDING_YEAR } from '../../lib/site'
 import { buildMetadata } from '../../lib/seo'
 import { pageGraph } from '../../lib/schema'
 import { faqs } from '../../lib/faqs'
@@ -130,7 +130,7 @@ export default function AboutUsPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
               <div className="text-center">
                 <div className="text-4xl font-montserrat font-bold text-accentRed mb-2">
-                  40+
+                  {EXPERIENCE.split(' ')[0]}
                 </div>
                 <p className="text-lg text-darkGray">Years of Experience</p>
               </div>

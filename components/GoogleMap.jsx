@@ -61,7 +61,7 @@ export default function GoogleMap() {
                 <p style="margin: 0 0 8px 0; color: #C8102E; font-weight: bold; font-size: 14px;">
                   ${siteConfig.phone}
                 </p>
-                <a href="tel:${siteConfig.phone}" 
+                <a href="${siteConfig.phoneHref}" 
                    style="background: #C8102E; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 12px;">
                   Call Now
                 </a>
@@ -91,7 +91,7 @@ export default function GoogleMap() {
             center: fallbackLocation
           })
           
-          const marker = new window.google.maps.Marker({
+          new window.google.maps.Marker({
             position: fallbackLocation,
             map: map,
             title: siteConfig.businessName

@@ -30,7 +30,7 @@ npm run lint       # ESLint (flat config, eslint-config-next)
 | Redirects (old domain, old URLs) and security headers | `next.config.js` |
 | 404 page | `app/not-found.jsx` |
 
-**Change a business fact in `lib/site.js` only.** The pages, the footer, the JSON-LD, llms.txt and the link-preview image all read it, so the name, address and phone stay identical everywhere. Search engines and AI assistants lose confidence in a business when its details disagree between pages or with its Google Business Profile.
+**Change a business fact in `lib/site.js` only** (phone, address, hours, founding year, license, towns, Clean & Check dates). The pages, the footer, the JSON-LD, llms.txt and the link-preview image all read it, so the name, address and phone stay identical everywhere. Search engines and AI assistants lose confidence in a business when its details disagree between pages or with its Google Business Profile.
 
 ## Common edits
 
@@ -75,7 +75,7 @@ Deliberately left out:
 - **No `geo` coordinates** until they are confirmed from the Google Business Profile pin. The old value could not be verified and a wrong pin is worse than none.
 - **No email address**, because none is published on the site.
 
-Google stopped showing FAQ rich results in 2026, so FAQ markup will not produce a special search result. The visible FAQs are what matter: they answer the exact questions people ask search engines and AI assistants, in a form those systems can quote.
+Google stopped showing FAQ rich results on May 7, 2026 (https://www.seroundtable.com/google-drops-faq-rich-results-41298.html), so FAQ markup will not produce a special search result. The visible FAQs are what matter: they answer the exact questions people ask search engines and AI assistants, in a form those systems can quote.
 
 ## Crawlers and AI assistants
 
@@ -102,7 +102,7 @@ Bing, Yandex, Naver, Seznam, Yep and Amazon share IndexNow submissions. Google d
 
 ## Old domain
 
-The previous site at `tomtorranceheatingandcooling.com` is still indexed and shows an old phone number. `next.config.js` already 301-redirects every old URL to its new page (and anything else to the home page). The redirects take effect once that domain is added to this Vercel project (Project, Settings, Domains).
+The previous site at `tomtorranceheatingandcooling.com` is still indexed and shows an old phone number. `next.config.js` already permanently redirects (HTTP 308, which search engines treat like a 301) each known old URL to its new page, and any other old URL to the same path on the new site, so pages that exist on both keep their rankings and dead ones return a real 404. The redirects take effect once that domain is added to this Vercel project (Project, Settings, Domains).
 
 ## Facts to confirm
 
@@ -110,5 +110,6 @@ These conflict between the site and outside listings. Fix them at the source and
 
 - **Founding year:** the site says 1985; BBB says the business started in 1991; Superpages says 1989. AI assistants notice contradictions like this.
 - **Business name:** directories (BBB, Yelp, Manta, MapQuest, Nextdoor) list "Tom Torrance Heating, Cooling and Refrigeration". `lib/site.js` lists those names as alternates so they join up, but the Google Business Profile and directories should ideally match the site.
+- **License wording:** the site has always said "License PA066651". That number format matches a Pennsylvania Home Improvement Contractor registration; if that is what it is, say so in `lib/site.js` and the schema (`credentialCategory: 'registration'`).
 - **Google Business Profile and Facebook URLs:** add them to `business.sameAs` once confirmed.
 - **Old phone (814) 885-2440** on the old domain.

@@ -301,7 +301,7 @@ export default function HomePage() {
                 AC Clean & Check
               </h3>
               <div className="bg-white/20 rounded-lg py-3 px-4 text-center mb-4">
-                <span className="font-semibold text-lg">📅 Late April – June 20th</span>
+                <span className="font-semibold text-lg">📅 {business.season.acShort}</span>
               </div>
               <p className="text-blue-100 text-center mb-6">
                 Get your air conditioning system ready for summer! Our comprehensive AC tune-up ensures peak performance and efficiency during the hot months.
@@ -322,7 +322,7 @@ export default function HomePage() {
                 Furnace Clean & Check
               </h3>
               <div className="bg-white/20 rounded-lg py-3 px-4 text-center mb-4">
-                <span className="font-semibold text-lg">📅 October 5th – December 15th</span>
+                <span className="font-semibold text-lg">📅 {business.season.furnaceShort}</span>
               </div>
               <p className="text-blue-100 text-center mb-6">
                 Prepare your furnace for winter! Our thorough inspection and cleaning keeps you warm and safe all season long.

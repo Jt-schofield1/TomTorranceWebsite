@@ -68,7 +68,7 @@ export default function AirConditioningPage() {
 
       <QuickAnswer>
         <p>
-          {business.name} installs, repairs and maintains central air conditioning across Erie County, PA. Call for repair if you notice weak airflow, warm air, high humidity, loud noises or odd smells; consider replacing a system that is more than 10 years old or keeps breaking down. The AC Clean & Check runs late April to June 20.
+          {business.name} installs, repairs and maintains central air conditioning across Erie County, PA. Call for repair if you notice weak airflow, warm air, high humidity, loud noises or odd smells; consider replacing a system that is more than 10 years old or keeps breaking down. The AC Clean &amp; Check runs {business.season.ac}.
         </p>
       </QuickAnswer>
 

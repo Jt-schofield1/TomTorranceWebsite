@@ -32,15 +32,15 @@ export const metadata = {
     ],
     apple: '/favicon.svg',
   },
+  // No default canonical or og:url: each page sets its own through
+  // buildMetadata(), and the 404 page must not claim the home page's URL.
   alternates: {
-    canonical: '/',
     types: { 'text/plain': [{ url: '/llms.txt', title: 'Site summary for AI assistants (llms.txt)' }] },
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: business.name,
-    url: '/',
     title: defaultTitle,
     description: defaultDescription,
     images: [DEFAULT_OG_IMAGE],

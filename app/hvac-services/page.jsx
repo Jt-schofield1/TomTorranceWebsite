@@ -1,5 +1,4 @@
 import { hvacServicesContent, siteConfig } from '@/lib/content'
-import ServiceCard from '@/components/ServiceCard'
 import { Thermometer, Wind, Wrench, Shield } from 'lucide-react'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
@@ -164,7 +163,7 @@ export default function HVACServicesPage() {
                 <div className="bg-tomRed/10 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                   <span className="text-2xl font-bold text-tomRed">40</span>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Nearly 40 Years Experience</h3>
+                <h3 className="text-xl font-semibold mb-2">{siteConfig.yearsExperience} Experience</h3>
                 <p className="text-gray-600">Decades of trusted HVAC service in Erie County</p>
               </div>
               <div className="text-center">

@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import QuickAnswer from '@/components/QuickAnswer'
 import FAQSection from '@/components/FAQSection'
-import { business } from '@/lib/site'
+import { business, EXPERIENCE } from '@/lib/site'
 import { buildMetadata } from '@/lib/seo'
 import { pageGraph } from '@/lib/schema'
 import { faqs } from '@/lib/faqs'
@@ -52,7 +52,7 @@ export default function FurnaceInstallationRepairPage() {
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
-                Call (814) 825-7066
+                Call {business.phone.display}
               </a>
               <Link 
                 href="/contact-us"
@@ -67,7 +67,7 @@ export default function FurnaceInstallationRepairPage() {
 
       <QuickAnswer>
         <p>
-          {business.name} repairs, replaces and maintains furnaces across Erie County, PA. Call for repair if the furnace will not start, the house will not warm up, the pilot light is discolored or it makes strange noises; consider replacing a furnace older than 20 to 25 years or one that needs a repair costing half the price of a new unit. The Furnace Clean & Check runs October 5 to December 15.
+          {business.name} repairs, replaces and maintains furnaces across Erie County, PA. Call for repair if the furnace will not start, the house will not warm up, the pilot light is discolored or it makes strange noises; consider replacing a furnace older than 20 to 25 years or one that needs a repair costing half the price of a new unit. The Furnace Clean &amp; Check runs {business.season.furnace}.
         </p>
       </QuickAnswer>
 
@@ -130,7 +130,7 @@ export default function FurnaceInstallationRepairPage() {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white p-6 rounded-lg shadow-lg text-center">
               <div className="bg-tomRed/10 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                <span className="text-2xl font-bold text-tomRed">40+</span>
+                <span className="text-2xl font-bold text-tomRed">{EXPERIENCE.split(' ')[0]}</span>
               </div>
               <h3 className="text-lg font-semibold mb-2">Years Experience</h3>
               <p className="text-gray-600">Trusted expertise when you need it most</p>
@@ -167,7 +167,7 @@ export default function FurnaceInstallationRepairPage() {
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center"
           >
             <Phone className="mr-2 h-5 w-5" />
-            Call Us: (814) 825-7066
+            Call Us: {business.phone.display}
           </a>
         </div>
       </section>

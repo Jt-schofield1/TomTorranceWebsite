@@ -6,7 +6,7 @@ import JsonLd from '../../components/JsonLd'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import QuickAnswer from '../../components/QuickAnswer'
 import FAQSection from '../../components/FAQSection'
-import { business, EXPERIENCE, FOUNDING_YEAR, fullAddress, serviceAreas as areaList } from '../../lib/site'
+import { business, serviceAreas as areaList } from '../../lib/site'
 import { buildMetadata } from '../../lib/seo'
 import { pageGraph } from '../../lib/schema'
 import { faqs } from '../../lib/faqs'
@@ -117,8 +117,8 @@ export default function ServiceAreasPage() {
               in Erie County runs for much of the year, so a breakdown in January is more than an inconvenience.
             </p>
             <p className="text-lg text-darkGray leading-relaxed mb-6">
-              That is why {business.name} schedules its Furnace Clean &amp; Check from October 5 to December 15, before the
-              heating season, and its AC Clean &amp; Check from late April to June 20, before the humid summer months.
+              That is why {business.name} schedules its Furnace Clean &amp; Check from {business.season.furnace}, before the heating season, and its AC Clean &amp; Check
+              from {business.season.ac}, before the humid summer months.
             </p>
             <p className="text-sm text-gray-600">
               Sources:{' '}

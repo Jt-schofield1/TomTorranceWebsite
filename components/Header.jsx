@@ -84,8 +84,6 @@ export default function Header() {
                 <button 
                   className="flex items-center space-x-1 text-darkGray hover:text-accentRed transition-colors font-medium"
                   onClick={() => toggleDropdown('hvac')}
-                  aria-haspopup="true"
-                  aria-expanded={openDropdown === 'hvac'}
                 >
                   <span>HVAC Services</span>
                   <ChevronDown className="w-4 h-4" />

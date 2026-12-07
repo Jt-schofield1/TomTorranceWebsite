@@ -52,7 +52,7 @@ export default function TraditionalWaterHeatersPage() {
                 className="bg-tomRed hover:bg-accentRed text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5" />
-                Call (814) 825-7066
+                Call {business.phone.display}
               </a>
               <Link 
                 href="/contact-us"
@@ -308,7 +308,7 @@ export default function TraditionalWaterHeatersPage() {
             className="bg-white text-tomRed hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center"
           >
             <Phone className="mr-2 h-5 w-5" />
-            Call for Quote: (814) 825-7066
+            Call for Quote: {business.phone.display}
           </a>
         </div>
       </section>
