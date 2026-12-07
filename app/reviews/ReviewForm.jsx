@@ -42,16 +42,6 @@ export default function ReviewForm() {
         </p>
       </div>
 
-      {/* $10 Off Reminder */}
-      <div className="mt-6 bg-gradient-to-r from-accentRed to-tomRed rounded-lg p-4 text-white text-center">
-        <p className="font-semibold text-lg">
-          ⭐ Don&apos;t forget: Get <span className="text-yellow-300 font-bold">$10 OFF</span> your next Clean & Check! ⭐
-        </p>
-        <p className="text-sm text-white/80 mt-1">
-          Just mention your review when you schedule your appointment. Any honest review counts, good or bad.
-        </p>
-      </div>
-
       <div className="mt-6 pt-6 border-t border-gray-200">
         <h4 className="font-semibold text-darkGray mb-3">Why Google Reviews Matter:</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">

@@ -127,21 +127,14 @@ export default function HomePage() {
         <p>Estimates are free and pricing is up front. Call {business.phone.display} to book.</p>
       </QuickAnswer>
 
-      {/* $10 Off Review Promotion Banner */}
+      {/* Review request: a plain ask, with no reward attached (Google, Yelp and the FTC rules on reviews) */}
       <section className="bg-gradient-to-r from-tomRed to-accentRed py-3 sm:py-4">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center justify-center text-center space-y-2 md:flex-row md:space-y-0 md:space-x-4">
-            <div className="flex items-center space-x-1 sm:space-x-2">
-              <span className="text-2xl sm:text-3xl">⭐</span>
-              <span className="text-white font-montserrat font-bold text-sm sm:text-lg md:text-xl">
-                Leave Us an Honest Review & Get $10 OFF
-              </span>
-              <span className="text-2xl sm:text-3xl">⭐</span>
-            </div>
-            <span className="text-white/90 text-xs sm:text-sm md:text-base">
-              your next Clean & Check! <span className="text-white/70 block sm:inline">(Limited to one per household)</span>
+            <span className="text-white font-montserrat font-bold text-sm sm:text-lg md:text-xl">
+              Happy with our work? We&apos;d appreciate an honest review.
             </span>
-            <Link href="/reviews" className="bg-white text-accentRed px-3 sm:px-4 py-1.5 sm:py-2 rounded-md font-semibold hover:bg-lightGray transition-colors text-xs sm:text-sm mt-1 md:mt-0">
+            <Link href="/reviews" className="bg-white text-tomRed px-3 sm:px-4 py-1.5 sm:py-2 rounded-md font-semibold hover:bg-lightGray transition-colors text-xs sm:text-sm mt-1 md:mt-0">
               Leave a Review
             </Link>
           </div>
@@ -335,14 +328,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* $10 Off Reminder */}
-          <div className="mt-10 text-center">
-            <div className="inline-block bg-accentRed/90 rounded-lg py-4 px-8">
-              <p className="text-lg font-semibold">
-                ⭐ Remember: Leave an honest review & get <span className="text-yellow-300 font-bold">$10 OFF</span> your Clean & Check! ⭐
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 

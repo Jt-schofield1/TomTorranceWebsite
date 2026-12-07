@@ -42,32 +42,6 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      {/* $10 Off Promotion Banner */}
-      <section className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-400 py-6">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 border-4 border-dashed border-accentRed">
-              <div className="flex items-center justify-center mb-3">
-                <span className="text-4xl">🎉</span>
-                <h2 className="text-2xl md:text-3xl font-montserrat font-bold text-accentRed mx-4 mb-0">
-                  SPECIAL OFFER!
-                </h2>
-                <span className="text-4xl">🎉</span>
-              </div>
-              <p className="text-xl md:text-2xl font-bold text-darkGray mb-2">
-                Leave Us an Honest Review & Get <span className="text-accentRed">$10 OFF</span>
-              </p>
-              <p className="text-lg text-darkGray mb-4">
-                your next Clean & Check service!
-              </p>
-              <p className="text-sm text-gray-500 italic">
-                * Any honest review qualifies, whatever the rating. Limited to one discount per household. Mention your review when scheduling.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Add Review Section */}
       <section className="section-padding bg-white">
         <div className="container mx-auto px-4">
