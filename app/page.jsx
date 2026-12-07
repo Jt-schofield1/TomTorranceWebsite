@@ -134,7 +134,7 @@ export default function HomePage() {
             <div className="flex items-center space-x-1 sm:space-x-2">
               <span className="text-2xl sm:text-3xl">⭐</span>
               <span className="text-white font-montserrat font-bold text-sm sm:text-lg md:text-xl">
-                Leave us a 5-Star Review & Get $10 OFF
+                Leave Us an Honest Review & Get $10 OFF
               </span>
               <span className="text-2xl sm:text-3xl">⭐</span>
             </div>
@@ -339,7 +339,7 @@ export default function HomePage() {
           <div className="mt-10 text-center">
             <div className="inline-block bg-accentRed/90 rounded-lg py-4 px-8">
               <p className="text-lg font-semibold">
-                ⭐ Remember: Leave a 5-Star Review & Get <span className="text-yellow-300 font-bold">$10 OFF</span> your Clean & Check! ⭐
+                ⭐ Remember: Leave an honest review & get <span className="text-yellow-300 font-bold">$10 OFF</span> your Clean & Check! ⭐
               </p>
             </div>
           </div>

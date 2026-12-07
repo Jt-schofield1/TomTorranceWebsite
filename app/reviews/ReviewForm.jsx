@@ -48,7 +48,7 @@ export default function ReviewForm() {
           ⭐ Don&apos;t forget: Get <span className="text-yellow-300 font-bold">$10 OFF</span> your next Clean & Check! ⭐
         </p>
         <p className="text-sm text-white/80 mt-1">
-          Just mention your 5-star review when you schedule your appointment.
+          Just mention your review when you schedule your appointment. Any honest review counts, good or bad.
         </p>
       </div>
 
